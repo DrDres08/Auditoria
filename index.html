@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PROYECTO SOMBRA — Auditoría Territorial 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f2ee;
+  --bg2: #eceae4;
+  --bg3: #e2dfd7;
+  --panel: #faf9f7;
+  --panel-dark: #1e2318;
+  --border: #c4bdb0;
+  --border2: #9a9288;
+  --text: #1a1a18;
+  --text2: #4a4840;
+  --text3: #7a7870;
+  --green: #2d5a2f;
+  --green-bg: #e8efe9;
+  --green-mid: #4a8a4d;
+  --red: #7a1a1a;
+  --red-bg: #f5e8e8;
+  --red-mid: #a83838;
+  --gray: #5a5850;
+  --gray-bg: #ebebeb;
+  --amber: #6a4e00;
+  --amber-bg: #f5f0df;
+  --amber-mid: #9a7020;
+  --blue: #1a3460;
+  --blue-bg: #e8eef5;
+  --header-h: 52px;
+  --sidebar-w: 200px;
+  --right-w: 220px;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-cond: 'IBM Plex Sans Condensed', sans-serif;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 14px; line-height: 1.5; min-height: 100vh; -webkit-text-size-adjust: 100%; }
+
+.screen { display: none; min-height: 100vh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ===== PORTADA — Institucional sobrio ===== */
+#screen-portada {
+  background: #f0ede7;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+.portada-outer {
+  max-width: 720px;
+  width: 100%;
+}
+.portada-header-rule {
+  border-top: 3px solid var(--text);
+  border-bottom: 1px solid var(--border2);
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.portada-header-left {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+.portada-header-right {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+.portada-main {
+  margin-bottom: 36px;
+}
+.portada-clasificado {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--text3);
+  text-transform: uppercase;
+  border: 1px solid var(--border2);
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 24px;
+}
+.portada-title {
+  font-family: var(--font-cond);
+  font-size: clamp(52px, 10vw, 80px);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.portada-subtitle {
+  font-family: var(--font-cond);
+  font-size: clamp(16px, 4vw, 22px);
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.portada-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+.portada-invitacion {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.85;
+  margin-bottom: 20px;
+  padding-left: 16px;
+  border-left: 3px solid var(--border2);
+}
+.portada-desc {
+  font-size: 13px;
+  color: var(--text3);
+  line-height: 1.85;
+  margin-bottom: 32px;
+}
+.portada-indicators {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 36px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.portada-ind {
+  text-align: center;
+}
+.portada-ind-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  margin-bottom: 4px;
+}
+.portada-ind-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.portada-footer-rule {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.portada-footer-note {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+.btn-portada {
+  background: var(--text);
+  border: 2px solid var(--text);
+  color: #f0ede7;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 14px 32px;
+  cursor: pointer;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  display: inline-block;
+}
+.btn-portada:hover {
+  background: transparent;
+  color: var(--text);
+}
+
+/* ===== REGLAS ===== */
+#screen-reglas { justify-content: center; align-items: center; background: var(--bg); padding: 40px 20px; min-height: 100vh; }
+.reglas-box { max-width: 740px; width: 100%; }
+.reglas-header { border-top: 3px solid var(--text); border-bottom: 1px solid var(--border2); padding: 12px 0; margin-bottom: 24px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.reglas-h1 { font-family: var(--font-cond); font-size: clamp(20px, 5vw, 28px); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.reglas-sub { font-family: var(--font-mono); font-size: 9px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; }
+.panel-box { background: var(--panel); border: 1px solid var(--border); border-radius: 3px; padding: 18px; margin-bottom: 14px; }
+.panel-h { font-family: var(--font-cond); font-size: 13px; font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; color: var(--text); text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.rule-row { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text2); line-height: 1.5; align-items: flex-start; }
+.rule-row:last-child { border-bottom: none; }
+.rule-num { font-family: var(--font-mono); font-size: 11px; color: var(--green); font-weight: 500; min-width: 20px; margin-top: 1px; }
+.dado-reglas-highlight { background: #1a0e0e; border: 1px solid rgba(160,50,50,0.4); border-left: 4px solid #a83838; border-radius: 3px; padding: 18px; margin-bottom: 14px; }
+.dado-reglas-title { font-family: var(--font-cond); font-size: 15px; font-weight: 800; color: #f0e8e8; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.dado-reglas-subtitle { font-family: var(--font-mono); font-size: 9px; color: #9a6060; letter-spacing: 2px; margin-bottom: 14px; text-transform: uppercase; }
+.dice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dice-item { background: rgba(160,40,40,0.08); border: 1px solid rgba(160,50,50,0.25); border-radius: 3px; padding: 10px 12px; font-size: 12px; color: #e0c8c8; line-height: 1.5; }
+.dice-item strong { color: #f0a0a0; font-family: var(--font-mono); font-size: 10px; display: block; margin-bottom: 2px; }
+.dice-item .dice-tag { font-family: var(--font-mono); font-size: 8px; color: #a83838; letter-spacing: 2px; text-transform: uppercase; display: block; margin-top: 4px; }
+.dado-reglas-note { font-family: var(--font-mono); font-size: 10px; color: #9a6060; margin-top: 10px; line-height: 1.5; border-top: 1px solid rgba(160,50,50,0.2); padding-top: 10px; }
+
+.btn-accept-protocol {
+  background: var(--text);
+  border: 2px solid var(--text);
+  color: #f0ede7;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 16px 32px;
+  cursor: pointer;
+  border-radius: 3px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 8px;
+}
+.btn-accept-protocol:hover { background: transparent; color: var(--text); }
+
+/* ===== LOGIN — nombre de unidad ===== */
+#screen-login { justify-content: center; align-items: center; background: var(--bg); padding: 40px 20px; min-height: 100vh; }
+.login-box {
+  max-width: 500px;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--text);
+  border-radius: 3px;
+  padding: clamp(24px, 5vw, 40px);
+}
+.login-title { font-family: var(--font-cond); font-size: clamp(18px, 4vw, 22px); font-weight: 800; letter-spacing: 2px; margin-bottom: 4px; text-transform: uppercase; }
+.login-sub { font-family: var(--font-mono); font-size: 9px; color: var(--text3); letter-spacing: 2px; margin-bottom: 28px; text-transform: uppercase; }
+.form-label { font-family: var(--font-mono); font-size: 10px; color: var(--text3); letter-spacing: 2px; display: block; margin-bottom: 6px; text-transform: uppercase; }
+.form-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 12px 14px;
+  border-radius: 2px;
+  outline: none;
+  margin-bottom: 24px;
+  -webkit-appearance: none;
+}
+.form-input:focus { border-color: var(--text); }
+.login-note { background: var(--bg2); border: 1px solid var(--border); border-radius: 3px; padding: 12px 14px; font-family: var(--font-mono); font-size: 10px; color: var(--text3); line-height: 1.7; margin-bottom: 24px; }
+
+/* ===== NIVEL INTRO ===== */
+#screen-nivel-inicio { justify-content: center; align-items: center; background: var(--bg); min-height: 100vh; padding: 40px 20px; }
+.nivel-intro-box {
+  max-width: 600px;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--text);
+  border-radius: 3px;
+  padding: clamp(24px, 5vw, 40px);
+}
+.nivel-badge { font-family: var(--font-mono); font-size: 9px; letter-spacing: 4px; color: var(--text3); background: var(--bg2); border: 1px solid var(--border); padding: 4px 12px; display: inline-block; border-radius: 2px; margin-bottom: 16px; text-transform: uppercase; }
+.nivel-title { font-family: var(--font-cond); font-size: clamp(36px, 8vw, 52px); font-weight: 800; color: var(--text); line-height: 0.92; letter-spacing: 1px; margin-bottom: 4px; }
+.nivel-subtitle { font-family: var(--font-cond); font-size: clamp(16px, 4vw, 20px); font-weight: 600; color: var(--green); letter-spacing: 4px; margin-bottom: 24px; text-transform: uppercase; }
+.nivel-narrative { font-size: 13px; color: var(--text2); line-height: 1.8; border-left: 3px solid var(--border2); padding-left: 16px; margin-bottom: 24px; }
+.nivel-dado-info { background: rgba(120,20,20,0.05); border: 1px solid rgba(160,50,50,0.2); border-radius: 3px; padding: 12px 14px; margin-bottom: 24px; font-family: var(--font-mono); font-size: 10px; color: #7a1a1a; line-height: 1.7; }
+.nivel-btn-wrap { display: flex; justify-content: center; }
+
+/* ===== DADO SCREEN (nivel intro) ===== */
+#screen-nivel-dado { justify-content: center; align-items: center; background: var(--bg); min-height: 100vh; padding: 40px 20px; }
+.nivel-dado-box {
+  max-width: 540px;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid #a83838;
+  border-radius: 3px;
+  padding: clamp(24px, 5vw, 40px);
+}
+.nivel-dado-header-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #a83838;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nivel-dado-header-label::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #a83838;
+  animation: blink-red 1.2s infinite;
+}
+.dado-lanzar-label { font-family: var(--font-mono); font-size: 11px; color: var(--text2); margin-bottom: 18px; line-height: 1.6; }
+.dado-result-display { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; min-height: 70px; }
+.dado-num-big {
+  font-family: var(--font-mono);
+  font-size: 42px;
+  font-weight: 600;
+  width: 70px;
+  height: 70px;
+  min-width: 70px;
+  border: 2px solid var(--border2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg2);
+  color: var(--text3);
+  transition: all 0.3s;
+}
+.dado-num-big.rolled { color: #a83838; border-color: #a83838; background: #f5eded; }
+.dado-event-preview { font-family: var(--font-mono); font-size: 11px; color: var(--text2); line-height: 1.6; padding-top: 4px; }
+.dado-event-preview strong { color: #7a1a1a; display: block; margin-bottom: 4px; font-size: 12px; }
+.dado-event-detail {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 3px solid #a83838;
+  border-radius: 3px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+  display: none;
+}
+.dado-event-detail.visible { display: block; }
+.dado-event-detail-title { font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; color: #a83838; text-transform: uppercase; margin-bottom: 8px; }
+.dado-asignacion {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 3px;
+  margin-bottom: 20px;
+  display: none;
+}
+.dado-asignacion.visible { display: block; }
+
+.btn-tirar-dado {
+  background: #7a1a1a;
+  border: 2px solid #a83838;
+  color: #f0e0e0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 14px 24px;
+  cursor: pointer;
+  border-radius: 3px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  -webkit-appearance: none;
+}
+.btn-tirar-dado:hover { background: #9a2020; }
+.btn-tirar-dado:disabled { opacity: 0.4; cursor: not-allowed; }
+@keyframes spin-dice { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+.spinning { animation: spin-dice 0.4s linear; }
+@keyframes blink-red { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.blink-anim { animation: blink-red 0.6s infinite; }
+
+/* ===== DADO REVEAL (evento antes de pregunta) ===== */
+#screen-dado { justify-content: center; align-items: center; background: #160f0f; min-height: 100vh; padding: 40px 20px; }
+.dado-grid-bg { position: fixed; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(160,40,40,0.05) 60px), repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(160,40,40,0.05) 60px); pointer-events: none; }
+.dado-reveal-box { max-width: 560px; width: 100%; border: 1px solid rgba(160,50,50,0.35); background: rgba(22,14,14,0.95); padding: clamp(24px, 5vw, 40px); border-radius: 3px; position: relative; z-index: 2; }
+.dado-reveal-badge { font-family: var(--font-mono); font-size: 9px; letter-spacing: 4px; color: #9a6060; margin-bottom: 20px; display: block; text-transform: uppercase; }
+.dado-die-display { width: 80px; height: 80px; min-width: 80px; border: 2px solid; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 48px; font-weight: 600; flex-shrink: 0; }
+.dado-event-name { font-family: var(--font-cond); font-size: clamp(22px, 5vw, 28px); font-weight: 800; letter-spacing: 2px; margin-bottom: 4px; color: #f0e8e8; line-height: 1.1; }
+.dado-event-type-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px; color: #a83838; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.dado-event-type-label::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #a83838; animation: blink-red 1s infinite; }
+.dado-field { margin-bottom: 16px; }
+.dado-field-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px; color: #9a6060; margin-bottom: 6px; text-transform: uppercase; }
+.dado-field-text { font-size: 13px; color: #d0c8c8; line-height: 1.7; border-left: 2px solid rgba(160,50,50,0.3); padding-left: 12px; }
+.restriccion-box { background: rgba(120,25,25,0.15); border: 1px solid rgba(160,50,50,0.35); border-radius: 3px; padding: 14px 16px; margin-bottom: 20px; }
+.restriccion-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px; color: #a83838; text-transform: uppercase; margin-bottom: 8px; }
+.restriccion-text { font-family: var(--font-mono); font-size: 11px; color: #e8c8c8; line-height: 1.6; }
+.btn-dado-continue {
+  background: #5a1515;
+  border: 2px solid #a83838;
+  color: #f0c8c8;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 16px 24px;
+  cursor: pointer;
+  border-radius: 3px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  margin-top: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  -webkit-appearance: none;
+}
+.btn-dado-continue:hover { background: #7a1a1a; }
+@keyframes roll-dice { 0%{transform:rotate(0deg) scale(1)} 25%{transform:rotate(15deg) scale(1.08)} 50%{transform:rotate(-10deg) scale(0.95)} 75%{transform:rotate(8deg) scale(1.04)} 100%{transform:rotate(0deg) scale(1)} }
+.dado-rolling { animation: roll-dice 0.15s ease-in-out; }
+
+/* ===== SIG LAYOUT ===== */
+.sig-wrap { display: grid; grid-template-columns: var(--sidebar-w) 1fr var(--right-w); grid-template-rows: var(--header-h) 1fr; min-height: 100vh; }
+.sig-topbar { grid-column: 1/-1; background: var(--panel-dark); color: #d0ccC4; display: flex; align-items: center; gap: 0; border-bottom: 2px solid #3a3a30; font-family: var(--font-mono); font-size: 11px; overflow-x: auto; }
+.topbar-logo { padding: 0 16px; border-right: 1px solid #3a3a30; height: 100%; display: flex; align-items: center; gap: 8px; color: #c0bcb4; font-size: 11px; letter-spacing: 1px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+.topbar-section { padding: 0 12px; border-right: 1px solid #3a3a30; height: 100%; display: flex; align-items: center; gap: 6px; color: #808078; white-space: nowrap; flex-shrink: 0; }
+.topbar-section b { color: #c0bcb4; font-weight: 500; }
+.topbar-right { margin-left: auto; padding: 0 12px; height: 100%; display: flex; align-items: center; gap: 12px; color: #808078; flex-shrink: 0; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-mid); display: inline-block; }
+
+.sig-sidebar { background: var(--panel); border-right: 1px solid var(--border); padding: 12px 8px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+.sidebar-section-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; color: var(--text3); padding: 6px 8px 4px; text-transform: uppercase; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.nav-item { font-family: var(--font-mono); font-size: 11px; color: var(--text3); padding: 7px 10px; border-radius: 2px; cursor: default; border-left: 2px solid transparent; line-height: 1.3; }
+.nav-item.active { color: var(--green); border-left-color: var(--green); background: var(--green-bg); font-weight: 500; }
+.nav-item.done { color: var(--text2); border-left-color: var(--border); }
+.sidebar-stats { font-family: var(--font-mono); font-size: 10px; color: var(--text3); line-height: 2.1; padding: 2px 0; }
+.sidebar-stats span { color: var(--text); }
+
+.sig-main { background: var(--bg); padding: 16px; overflow-y: auto; }
+
+.sig-right { background: var(--panel); border-left: 1px solid var(--border); padding: 12px 10px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.right-section-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; color: var(--text3); border-bottom: 1px solid var(--border); padding-bottom: 5px; text-transform: uppercase; }
+
+.timer-block { border: 1px solid var(--border); border-radius: 3px; padding: 10px; background: var(--bg2); }
+.timer-display { font-family: var(--font-mono); font-size: 36px; font-weight: 500; text-align: center; color: var(--green); line-height: 1; transition: color 0.5s; }
+.timer-label { font-family: var(--font-mono); font-size: 9px; color: var(--text3); text-align: center; letter-spacing: 2px; margin-bottom: 6px; }
+.timer-bar-bg { height: 7px; background: var(--bg3); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.timer-bar { height: 100%; border-radius: 3px; background: var(--green-mid); transition: width 0.9s linear, background 0.5s; }
+.timer-alert { font-family: var(--font-mono); font-size: 10px; text-align: center; margin-top: 5px; color: var(--text3); min-height: 14px; }
+
+.ind-block { border: 1px solid var(--border); border-radius: 3px; padding: 8px 10px; background: var(--bg2); }
+.ind-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; color: var(--text3); display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; text-transform: uppercase; }
+.ind-value { font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
+.ind-bar-bg { height: 5px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+.ind-bar { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+.ind-delta { font-family: var(--font-mono); font-size: 9px; text-align: right; margin-top: 3px; min-height: 12px; }
+
+.dado-virtual-label { font-family: var(--font-mono); font-size: 9px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.dado-virtual-num { font-family: var(--font-mono); font-size: 26px; font-weight: 600; color: var(--green); width: 50px; height: 50px; border: 2px solid var(--border2); border-radius: 6px; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; background: var(--panel); transition: color 0.3s, border-color 0.3s; }
+.dado-virtual-status { font-family: var(--font-mono); font-size: 9px; color: var(--text3); line-height: 1.4; margin-top: 4px; min-height: 12px; }
+
+.progress-wrap { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.pdot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #5a5848; background: transparent; transition: all 0.3s; }
+.pdot.done { background: var(--green-mid); border-color: var(--green-mid); }
+.pdot.active { background: transparent; border-color: #a8c890; box-shadow: 0 0 0 2px rgba(74,138,77,0.2); }
+
+.system-alert { font-family: var(--font-mono); font-size: 10px; padding: 7px 9px; border-radius: 3px; border: 1px solid; line-height: 1.5; display: none; }
+.system-alert.visible { display: block; }
+.system-alert.warn { background: var(--amber-bg); border-color: var(--amber-mid); color: var(--amber); }
+.system-alert.good { background: var(--green-bg); border-color: var(--green-mid); color: var(--green); }
+.system-alert.danger { background: var(--red-bg); border-color: var(--red-mid); color: var(--red); }
+
+/* ===== QUESTION CARD ===== */
+.question-card { background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--border2); border-radius: 3px; padding: 18px; margin-bottom: 14px; }
+.q-level-badge { font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px; color: var(--text3); text-transform: uppercase; border: 1px solid var(--border); padding: 3px 10px; display: inline-block; border-radius: 2px; margin-bottom: 10px; }
+.q-title { font-family: var(--font-cond); font-size: clamp(14px, 3vw, 16px); font-weight: 700; color: var(--text); margin-bottom: 10px; letter-spacing: 0.5px; }
+.q-text { color: var(--text2); font-size: 13px; line-height: 1.7; margin-bottom: 12px; }
+
+.pista-content { background: var(--bg3); border-left: 3px solid var(--border2); padding: 12px 14px; font-size: 12px; color: var(--text2); line-height: 1.65; border-radius: 0 3px 3px 0; display: none; }
+.pista-content.visible { display: block; }
+.pista-content strong { color: var(--text); font-weight: 600; }
+.pista-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; color: var(--green); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.option-type-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; padding: 3px 8px; border-radius: 2px 2px 0 0; display: inline-block; margin-bottom: -1px; text-transform: uppercase; }
+.option-type-A { background: var(--gray-bg); color: var(--gray); border: 1px solid var(--border); border-bottom: none; }
+.option-type-B { background: var(--blue-bg); color: var(--blue); border: 1px solid #b0c0d8; border-bottom: none; }
+.btn-option { background: var(--panel); border: 1px solid var(--border); color: var(--text); font-family: var(--font-body); font-size: 13px; padding: 13px 14px; cursor: pointer; border-radius: 0 3px 3px 3px; text-align: left; width: 100%; transition: all 0.15s; line-height: 1.5; -webkit-appearance: none; }
+.btn-option:hover:not(:disabled) { border-color: var(--green-mid); background: var(--green-bg); }
+.btn-option .opt-label { font-family: var(--font-cond); font-size: 13px; font-weight: 700; color: var(--text); display: block; margin-bottom: 5px; letter-spacing: 0.3px; }
+.btn-option .opt-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.btn-option:disabled { opacity: 0.38; cursor: not-allowed; }
+.btn-option.blocked { border-color: var(--red-mid); background: var(--red-bg); cursor: not-allowed; opacity: 0.55; position: relative; }
+.blocked-msg { font-family: var(--font-mono); font-size: 10px; color: var(--red); background: var(--red-bg); border: 1px solid var(--red-mid); padding: 5px 9px; border-radius: 2px; margin-top: 6px; display: none; }
+.blocked-msg.visible { display: block; }
+.blocked-icon { position: absolute; top: 8px; right: 10px; font-size: 14px; opacity: 0.7; }
+
+.resultado-box { background: var(--panel); border: 1px solid var(--border2); border-left: 4px solid var(--green-mid); border-radius: 3px; padding: 16px 18px; margin-top: 14px; }
+.resultado-box.timeout-result { border-left-color: var(--red-mid); }
+.resultado-title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 3px; color: var(--text3); text-transform: uppercase; margin-bottom: 10px; }
+.resultado-text { font-size: 13px; color: var(--text); line-height: 1.7; margin-bottom: 12px; }
+.puntos-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.punto-badge { font-family: var(--font-mono); font-size: 10px; padding: 3px 9px; border-radius: 2px; font-weight: 500; }
+.punto-pos { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-mid); }
+.punto-neg { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-mid); }
+
+.btn-continue-wrap { display: flex; justify-content: center; margin-top: 8px; }
+.btn-continue {
+  background: var(--text);
+  border: 2px solid var(--text);
+  color: #f0ede7;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 14px 48px;
+  cursor: pointer;
+  border-radius: 3px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  min-width: 240px;
+  text-align: center;
+  -webkit-appearance: none;
+}
+.btn-continue:hover { background: #3a3a30; }
+
+/* ===== TIMEOUT ===== */
+.timeout-overlay { position: fixed; inset: 0; background: rgba(26,15,10,0.72); display: none; z-index: 9000; align-items: center; justify-content: center; padding: 20px; }
+.timeout-overlay.visible { display: flex; }
+.timeout-box { background: var(--panel); border: 2px solid var(--red-mid); border-radius: 3px; padding: 32px 36px; text-align: center; max-width: 360px; width: 100%; }
+.timeout-title { font-family: var(--font-cond); font-size: 22px; font-weight: 700; color: var(--red); letter-spacing: 1px; margin-bottom: 8px; }
+.timeout-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text2); line-height: 1.6; }
+
+/* ===== TARJETA ACCESO ===== */
+#screen-tarjeta { justify-content: center; align-items: center; background: var(--bg); min-height: 100vh; padding: 40px 20px; }
+.tarjeta-box { max-width: 500px; width: 100%; background: var(--panel); border: 1px solid var(--border2); border-top: 3px solid var(--text); border-radius: 3px; padding: clamp(24px, 5vw, 40px); }
+.tarjeta-chip { width: 44px; height: 32px; background: var(--amber-mid); border-radius: 3px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; }
+.tarjeta-skill-label { font-family: var(--font-mono); font-size: 9px; color: var(--text3); letter-spacing: 3px; margin-bottom: 4px; text-transform: uppercase; }
+.tarjeta-skill-name { font-family: var(--font-cond); font-size: clamp(16px, 4vw, 20px); font-weight: 700; color: var(--text); letter-spacing: 2px; margin-bottom: 16px; text-transform: uppercase; }
+.quote-block { font-size: 12px; color: var(--text3); border-left: 2px solid var(--border); padding: 8px 14px; font-style: italic; margin: 14px 0; line-height: 1.7; }
+.tarjeta-btn-wrap { display: flex; justify-content: center; margin-top: 20px; }
+
+/* ===== AUDITORÍA CRÍTICA ===== */
+#screen-auditoria { justify-content: center; align-items: flex-start; background: var(--bg); min-height: 100vh; padding: 40px 20px; }
+.auditoria-box { max-width: 760px; width: 100%; }
+.auditoria-header { background: var(--red-bg); border: 1px solid var(--red-mid); border-left: 4px solid var(--red); border-radius: 3px; padding: 20px 22px; margin-bottom: 18px; }
+.audit-h1 { font-family: var(--font-cond); font-size: clamp(20px, 5vw, 26px); font-weight: 800; color: var(--red); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.audit-sub { font-family: var(--font-mono); font-size: 9px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; }
+.audit-perfil { background: var(--panel); border: 1px solid var(--border2); border-radius: 3px; padding: 18px 20px; margin-bottom: 16px; font-size: 13px; color: var(--text2); line-height: 1.6; }
+.audit-q { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--amber-mid); border-radius: 3px; padding: 18px 20px; margin-bottom: 14px; }
+.audit-q-num { font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px; color: var(--amber); text-transform: uppercase; margin-bottom: 10px; }
+.audit-q-text { font-size: 13px; color: var(--text); line-height: 1.8; }
+.audit-q-nota { font-family: var(--font-mono); font-size: 10px; color: var(--text3); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 14px; letter-spacing: 1px; line-height: 1.6; }
+.codigo-section { background: var(--panel); border: 1px solid var(--border2); border-radius: 3px; padding: 20px 22px; margin-top: 18px; }
+.codigo-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px; color: var(--text3); text-transform: uppercase; margin-bottom: 10px; }
+.codigo-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.codigo-input { background: var(--bg); border: 1px solid var(--border2); color: var(--green); font-family: var(--font-mono); font-size: 15px; padding: 10px 14px; border-radius: 2px; outline: none; text-transform: uppercase; letter-spacing: 3px; width: 200px; flex: 1; min-width: 120px; -webkit-appearance: none; }
+.codigo-input:focus { border-color: var(--green-mid); }
+.btn-codigo { background: var(--green-bg); border: 1px solid var(--green-mid); color: var(--green); font-family: var(--font-mono); font-size: 11px; padding: 10px 16px; cursor: pointer; border-radius: 2px; letter-spacing: 2px; white-space: nowrap; -webkit-appearance: none; }
+.btn-codigo:hover { background: var(--green-mid); color: white; }
+.codigo-result { font-family: var(--font-mono); font-size: 11px; margin-top: 8px; min-height: 16px; display: none; }
+.codigo-result.visible { display: block; }
+.audit-nav-wrap { display: flex; justify-content: center; margin-top: 24px; }
+
+/* ===== PERFIL FINAL ===== */
+#screen-perfil { justify-content: center; align-items: center; background: var(--bg); min-height: 100vh; padding: 40px 20px; }
+.perfil-box { max-width: 740px; width: 100%; }
+.perfil-header-card { background: var(--panel-dark); border: 1px solid #3a3a30; border-radius: 3px; padding: clamp(24px, 5vw, 40px); margin-bottom: 14px; }
+.perfil-classify { font-family: var(--font-mono); font-size: 9px; letter-spacing: 4px; color: #6a9a6a; margin-bottom: 14px; text-transform: uppercase; }
+.perfil-title { font-family: var(--font-cond); font-size: clamp(40px, 8vw, 58px); font-weight: 800; color: #e8e4dc; line-height: 0.9; letter-spacing: 3px; margin-bottom: 6px; }
+.perfil-type { font-family: var(--font-cond); font-size: clamp(16px, 4vw, 22px); font-weight: 600; color: #6a9a6a; letter-spacing: 5px; text-transform: uppercase; }
+.perfil-desc-card { background: var(--panel); border: 1px solid var(--border); border-radius: 3px; padding: 22px 26px; margin-bottom: 14px; }
+.perfil-desc-label { font-family: var(--font-mono); font-size: 9px; color: var(--text3); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+.perfil-desc { font-size: 14px; color: var(--text2); line-height: 1.85; border-left: 3px solid var(--border2); padding-left: 16px; }
+.perfil-ind-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.perfil-ind-card { background: var(--panel); border: 1px solid var(--border); border-radius: 3px; padding: 16px 18px; }
+.perfil-ind-label { font-family: var(--font-mono); font-size: 9px; color: var(--text3); letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; }
+.perfil-ind-val { font-family: var(--font-cond); font-size: clamp(36px, 7vw, 48px); font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.perfil-ind-bar-bg { height: 5px; background: var(--bg3); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+.perfil-ind-bar { height: 100%; border-radius: 3px; transition: width 1.2s cubic-bezier(0.16,1,0.3,1); }
+.cert-box { background: var(--panel); border: 1px solid var(--border); border-radius: 3px; padding: 18px 22px; margin-bottom: 14px; }
+.cert-title { font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px; color: var(--text3); text-transform: uppercase; margin-bottom: 12px; }
+.cert-item { display: flex; gap: 10px; font-size: 13px; color: var(--text2); padding: 7px 0; border-bottom: 1px solid var(--border); line-height: 1.5; align-items: flex-start; }
+.cert-item:last-child { border-bottom: none; }
+.cert-bullet { color: var(--green); font-family: var(--font-mono); margin-top: 2px; }
+.recomendaciones-box { background: var(--bg2); border: 1px solid var(--border); border-left: 4px solid var(--amber-mid); border-radius: 3px; padding: 20px 24px; margin-bottom: 18px; }
+.recomendaciones-title { font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px; color: var(--amber); text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.recomendacion-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text2); line-height: 1.6; align-items: flex-start; }
+.recomendacion-item:last-child { border-bottom: none; }
+.rec-icon { font-size: 15px; margin-top: 1px; flex-shrink: 0; }
+.perfil-btn-wrap { display: flex; justify-content: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+
+/* ===== SHARED BUTTONS ===== */
+.btn-primary {
+  background: var(--text);
+  border: 2px solid var(--text);
+  color: #f0ede7;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 14px 36px;
+  cursor: pointer;
+  border-radius: 3px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
+  -webkit-appearance: none;
+}
+.btn-primary:hover { background: #3a3a30; border-color: #3a3a30; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 860px) {
+  .sig-wrap { grid-template-columns: 1fr; grid-template-rows: var(--header-h) 1fr; }
+  .sig-sidebar, .sig-right { display: none; }
+  .sig-main { padding: 12px; }
+  .topbar-section.hide-mobile { display: none; }
+}
+
+@media (max-width: 600px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .portada-indicators { grid-template-columns: repeat(2, 1fr); }
+  .portada-footer-rule { flex-direction: column; align-items: flex-start; }
+  .dice-grid { grid-template-columns: 1fr; }
+  .perfil-ind-grid { grid-template-columns: 1fr 1fr; }
+  .codigo-row { flex-direction: column; align-items: stretch; }
+  .codigo-input { width: 100%; }
+  .btn-continue { min-width: 0; width: 100%; padding: 14px 24px; }
+  .reglas-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+@media (max-width: 400px) {
+  .portada-indicators { grid-template-columns: repeat(2, 1fr); }
+  .perfil-ind-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TIMEOUT OVERLAY -->
+<div class="timeout-overlay" id="timeout-overlay">
+  <div class="timeout-box">
+    <div class="timeout-title">TIEMPO AGOTADO</div>
+    <div class="timeout-sub" style="margin-top:8px">Decisión no tomada.<br>El algoritmo ha ejecutado su lógica por defecto.</div>
+  </div>
+</div>
+
+<!-- ====== PORTADA ====== -->
+<div id="screen-portada" class="screen active">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px;background:#f0ede7">
+    <div class="portada-outer">
+      <div class="portada-header-rule">
+        <span class="portada-header-left">MIDEPLAN · UCR · Sistema SIG-2026</span>
+        <span class="portada-header-right">Nivel 5 · Clasificado</span>
+      </div>
+      <div class="portada-main">
+        <span class="portada-clasificado">Auditoría Territorial · 2026</span>
+        <div class="portada-title">PROYECTO<br>SOMBRA</div>
+        <div class="portada-subtitle">Auditoría Territorial</div>
+        <hr class="portada-divider">
+        <p class="portada-invitacion">El día de hoy han recibido la invitación a participar en esta auditoría territorial denominada Proyecto Sombra, donde sus decisiones serán puestas a prueba y deberán asumir la toma de importantes decisiones estratégicas.</p>
+        <p class="portada-desc">Cada decisión que tome el auditor actualiza cuatro indicadores críticos en tiempo real: Cohesión Social, Eficiencia Económica, Justicia Territorial y Control Estatal. Un evento estructural de poder puede alterar el margen de acción en cualquier momento. Quien controla los datos controla el territorio.</p>
+      </div>
+      <div class="portada-indicators">
+        <div class="portada-ind"><span class="portada-ind-val">4</span><span class="portada-ind-label">Capas Territoriales</span></div>
+        <div class="portada-ind"><span class="portada-ind-val">12</span><span class="portada-ind-label">Decisiones Críticas</span></div>
+        <div class="portada-ind"><span class="portada-ind-val">40s</span><span class="portada-ind-label">Por Pregunta</span></div>
+        <div class="portada-ind"><span class="portada-ind-val">∞</span><span class="portada-ind-label">Consecuencias</span></div>
+      </div>
+      <div class="portada-footer-rule">
+        <div class="portada-footer-note">Unidad de Auditoría Territorial<br>Sistema de Información Geográfica Nacional</div>
+        <button class="btn-portada" onclick="goTo('screen-reglas')">Iniciar auditoría territorial →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== REGLAS ====== -->
+<div id="screen-reglas" class="screen">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px;background:var(--bg)">
+    <div class="reglas-box">
+      <div class="reglas-header">
+        <div class="reglas-h1">Protocolo de Auditoría</div>
+        <div class="reglas-sub">Manual de Operaciones · Leer antes de iniciar</div>
+      </div>
+      <div class="panel-box">
+        <div class="panel-h">Mecánicas del Sistema</div>
+        <div class="rule-row"><span class="rule-num">01</span><span>Cada decisión actualiza <strong>4 indicadores acumulativos</strong> visibles en el panel derecho: Cohesión Social, Eficiencia Económica, Justicia Territorial y Control Estatal.</span></div>
+        <div class="rule-row"><span class="rule-num">02</span><span>Tiene <strong>40 segundos</strong> por pregunta. La barra de tiempo va de verde a rojo. A los 10 segundos finales se activa alerta parpadeante.</span></div>
+        <div class="rule-row"><span class="rule-num">03</span><span>Al finalizar los 4 niveles, el sistema genera una <strong>Auditoría Crítica</strong> con preguntas adaptadas al patrón de decisiones.</span></div>
+        <div class="rule-row"><span class="rule-num">04</span><span>Un <strong>código asignado por el comité inspector</strong> puede registrarse al final para ajustar la evaluación.</span></div>
+      </div>
+      <div class="dado-reglas-highlight">
+        <div class="dado-reglas-title"><span style="font-size:20px">⚄</span> Eventos Estructurales de Poder</div>
+        <div class="dado-reglas-subtitle">Dado virtual · Al inicio de cada nivel · Restricciones obligatorias</div>
+        <p style="font-size:13px;color:#d0c8c8;line-height:1.75;margin-bottom:14px;border-left:2px solid rgba(160,50,50,0.3);padding-left:12px;">Al inicio de cada nivel, se tira un dado virtual (1–6). Su efecto se activará en una pregunta aleatoria del nivel, alterando el margen de decisión. <strong style="color:#f0a0a0">Todos los eventos son restricciones estructurales</strong> que reproducen lógicas reales de poder territorial.</p>
+        <div class="dice-grid">
+          <div class="dice-item"><strong>[1] AUSTERIDAD OBLIGATORIA</strong><span class="dice-tag">Restricción fiscal</span>Bloquea opciones de alto costo social. Activa la pista conceptual de la pregunta.</div>
+          <div class="dice-item"><strong>[2] CAPTURA CORPORATIVA</strong><span class="dice-tag">Intereses privados</span>Una opción queda bloqueada por contrato previo. Se penaliza justicia territorial.</div>
+          <div class="dice-item"><strong>[3] ESTADO DE EXCEPCIÓN</strong><span class="dice-tag">Decreto ejecutivo</span>Bloquea opciones sociales por decreto. Aumenta control y reduce cohesión.</div>
+          <div class="dice-item"><strong>[4] CENTRALIZACIÓN FORZADA</strong><span class="dice-tag">Poder central</span>Obliga a priorizar centros financieros. Alternativas periféricas bloqueadas.</div>
+          <div class="dice-item"><strong>[5] RACIONALIDAD TÉCNICA</strong><span class="dice-tag">Optimización algorítmica</span>Elimina opciones no óptimas. Solo las de mayor eficiencia técnica disponibles.</div>
+          <div class="dice-item"><strong>[6] CONTENCIÓN SOCIAL</strong><span class="dice-tag">Decreto de contención</span>Bloquea opciones redistributivas. Cohesión social se reduce automáticamente.</div>
+        </div>
+        <div class="dado-reglas-note">⚠ El evento se activará en una pregunta aleatoria del nivel. El dado 1 (Austeridad) es el único que activa la pista conceptual de esa pregunta.</div>
+      </div>
+      <button class="btn-accept-protocol" onclick="goTo('screen-login')">Aceptar protocolo e iniciar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== LOGIN — Solo nombre ====== -->
+<div id="screen-login" class="screen">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px 20px">
+    <div class="login-box">
+      <div class="login-title">Identificación del Auditor</div>
+      <div class="login-sub">Unidad de Auditoría Territorial · 2026</div>
+      <label class="form-label">Nombre de la Unidad Auditora</label>
+      <input class="form-input" id="unit-name" type="text" placeholder="Ej: AG-2026-MORA" maxlength="30" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="login-note">
+        Ingrese el identificador asignado a su unidad de auditoría. Este nombre quedará registrado en todas las decisiones del sistema durante la sesión.
+      </div>
+      <button class="btn-primary" id="btn-iniciar-auditoria" onclick="iniciarSesion()" style="width:100%;padding:16px 28px;">
+        Confirmar e ingresar al sistema →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== NIVEL INTRO — Solo presentación del nivel ====== -->
+<div id="screen-nivel-inicio" class="screen">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px 20px">
+    <div class="nivel-intro-box">
+      <div class="nivel-badge" id="nivel-badge">NIVEL 01</div>
+      <div class="nivel-title" id="nivel-title">—</div>
+      <div class="nivel-subtitle" id="nivel-subtitle">—</div>
+      <div class="nivel-narrative" id="nivel-narrative">—</div>
+      <div class="nivel-btn-wrap">
+        <button class="btn-primary" id="btn-ir-dado" onclick="irADado()">Continuar al evento estructural →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PANTALLA DADO DEL NIVEL ====== -->
+<div id="screen-nivel-dado" class="screen">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px 20px">
+    <div class="nivel-dado-box">
+      <div class="nivel-dado-header-label">Evento Estructural — <span id="nivel-dado-badge-text">Nivel 1</span></div>
+      <div class="dado-lanzar-label">Antes de comenzar este nivel, debe tirar el dado virtual para asignar el evento estructural que condicionará una de sus decisiones.</div>
+      <div class="dado-result-display">
+        <div class="dado-num-big" id="dado-num-nivel">?</div>
+        <div class="dado-event-preview" id="dado-preview-nivel">
+          <strong>Pendiente de lanzamiento</strong>
+          Presione el botón para asignar el evento de este nivel.
+        </div>
+      </div>
+      <div class="dado-event-detail" id="dado-event-detail">
+        <div class="dado-event-detail-title">Restricción asignada</div>
+        <div id="dado-detail-text">—</div>
+      </div>
+      <div class="dado-asignacion" id="dado-asignacion">—</div>
+      <button class="btn-tirar-dado" id="btn-tirar-nivel" onclick="tirarDadoNivel()">
+        <span id="dado-dice-icon-nivel" style="font-size:18px">⚄</span>
+        Tirar dado
+      </button>
+      <div style="margin-top:16px">
+        <button class="btn-primary" id="btn-iniciar-nivel" onclick="iniciarNivel()" disabled style="width:100%;padding:16px 28px;opacity:0.4">
+          Iniciar nivel →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PANTALLA DADO REVEAL (evento antes de pregunta) ====== -->
+<div id="screen-dado" class="screen">
+  <div class="dado-grid-bg"></div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px;position:relative;z-index:2">
+    <div class="dado-reveal-box">
+      <span class="dado-reveal-badge">Evento estructural activado · Nivel <span id="dado-nivel-num">?</span> · Pregunta <span id="dado-pregunta-num">?</span></span>
+      <div style="display:flex;align-items:flex-start;gap:18px;margin-bottom:22px;flex-wrap:wrap">
+        <div class="dado-die-display" id="dado-die-box"><span id="dado-num-display">?</span></div>
+        <div style="flex:1;min-width:200px">
+          <div class="dado-event-name" id="dado-event-name">—</div>
+          <div class="dado-event-type-label">Restricción Estructural Activada</div>
+        </div>
+      </div>
+      <div class="restriccion-box">
+        <div class="restriccion-label">Restricción aplicada a esta decisión</div>
+        <div class="restriccion-text" id="dado-effect-text">—</div>
+      </div>
+      <div class="dado-field">
+        <div class="dado-field-label">Contexto territorial</div>
+        <div class="dado-field-text" id="dado-context-text">—</div>
+      </div>
+      <button class="btn-dado-continue" onclick="continuarDesdeDado()">
+        <span>✓</span> Aceptar evento y continuar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== JUEGO PRINCIPAL ====== -->
+<div id="screen-juego" class="screen">
+  <div class="sig-wrap">
+    <div class="sig-topbar">
+      <div class="topbar-logo">▣ SIG-AUDIT</div>
+      <div class="topbar-section"><b id="header-nivel">NIV.1</b><span style="color:#4a4a40">/</span><b id="header-reto">RETO 1/3</b></div>
+      <div class="topbar-section hide-mobile">AGENTE: <b id="header-unit">—</b></div>
+      <div class="topbar-section hide-mobile"><span class="status-dot"></span> SISTEMA ACTIVO</div>
+      <div class="topbar-right"><div id="progress-dots" class="progress-wrap"></div></div>
+    </div>
+    <div class="sig-sidebar">
+      <div class="sidebar-section-label">Capas / Niveles</div>
+      <div class="nav-item" id="nav-n1">01 · INVISIBILIDAD</div>
+      <div class="nav-item" id="nav-n2">02 · NECROPOLÍTICA</div>
+      <div class="nav-item" id="nav-n3">03 · GEOMETRÍA</div>
+      <div class="nav-item" id="nav-n4">04 · BIOPOLÍTICA</div>
+      <div class="sidebar-section-label" style="margin-top:8px">Evento Estructural</div>
+      <div style="padding:8px">
+        <div class="dado-virtual-label">Dado Virtual</div>
+        <div class="dado-virtual-num" id="dado-val-sidebar">—</div>
+        <div class="dado-virtual-status" id="dado-status-game">Sin efecto activo</div>
+      </div>
+      <div class="sidebar-section-label" style="margin-top:8px">Decisiones</div>
+      <div class="sidebar-stats" id="puntaje-sidebar">—</div>
+    </div>
+    <div class="sig-main">
+      <div id="main-content"></div>
+    </div>
+    <div class="sig-right">
+      <div class="right-section-label">Temporizador</div>
+      <div class="timer-block">
+        <div class="timer-label">Tiempo Restante</div>
+        <div class="timer-display" id="timer-display">40</div>
+        <div class="timer-bar-bg"><div class="timer-bar" id="timer-bar" style="width:100%"></div></div>
+        <div class="timer-alert" id="timer-alert"></div>
+      </div>
+      <div class="right-section-label">Indicadores Territoriales</div>
+      <div class="ind-block">
+        <div class="ind-label"><span>Cohesión Social</span><span class="ind-value" id="val-cohesion" style="color:var(--green)">50</span></div>
+        <div class="ind-bar-bg"><div class="ind-bar" id="bar-cohesion" style="width:50%;background:var(--green-mid)"></div></div>
+        <div class="ind-delta" id="delta-cohesion" style="color:var(--text3)"></div>
+      </div>
+      <div class="ind-block">
+        <div class="ind-label"><span>Eficiencia Económica</span><span class="ind-value" id="val-eficiencia" style="color:var(--blue)">50</span></div>
+        <div class="ind-bar-bg"><div class="ind-bar" id="bar-eficiencia" style="width:50%;background:var(--blue)"></div></div>
+        <div class="ind-delta" id="delta-eficiencia" style="color:var(--text3)"></div>
+      </div>
+      <div class="ind-block">
+        <div class="ind-label"><span>Justicia Territorial</span><span class="ind-value" id="val-justicia" style="color:var(--green)">50</span></div>
+        <div class="ind-bar-bg"><div class="ind-bar" id="bar-justicia" style="width:50%;background:var(--green-mid)"></div></div>
+        <div class="ind-delta" id="delta-justicia" style="color:var(--text3)"></div>
+      </div>
+      <div class="ind-block">
+        <div class="ind-label"><span>Control Estatal</span><span class="ind-value" id="val-control" style="color:var(--amber)">50</span></div>
+        <div class="ind-bar-bg"><div class="ind-bar" id="bar-control" style="width:50%;background:var(--amber-mid)"></div></div>
+        <div class="ind-delta" id="delta-control" style="color:var(--text3)"></div>
+      </div>
+      <div class="right-section-label" style="margin-top:4px">Alertas del Sistema</div>
+      <div class="system-alert" id="sistema-alert">—</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== TARJETA ACCESO ====== -->
+<div id="screen-tarjeta" class="screen">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px 20px">
+    <div class="tarjeta-box">
+      <div class="tarjeta-chip">
+        <svg width="26" height="18" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="26" height="18" rx="2" stroke="#fff" stroke-width="1.2"/><rect x="5" y="5" width="7" height="10" rx="1" fill="#fff" fill-opacity="0.6"/><line x1="14" y1="5" x2="14" y2="15" stroke="#fff" stroke-opacity="0.4"/><line x1="17" y1="5" x2="17" y2="15" stroke="#fff" stroke-opacity="0.4"/><line x1="20" y1="5" x2="20" y2="15" stroke="#fff" stroke-opacity="0.4"/></svg>
+      </div>
+      <div class="tarjeta-skill-label">Habilidad desbloqueada</div>
+      <div class="tarjeta-skill-name" id="tarjeta-habilidad">—</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Agente: <strong id="tarjeta-unit">—</strong></div>
+      <div class="quote-block" id="tarjeta-quote">—</div>
+      <div class="tarjeta-btn-wrap">
+        <button class="btn-primary" onclick="continuarDesdeTarjeta()">Continuar al siguiente nivel →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== AUDITORÍA CRÍTICA ====== -->
+<div id="screen-auditoria" class="screen">
+  <div style="flex:1;display:flex;align-items:flex-start;justify-content:center;background:var(--bg);padding:40px 20px">
+    <div class="auditoria-box">
+      <div class="auditoria-header">
+        <div class="audit-h1">Auditoría Crítica</div>
+        <div class="audit-sub">Análisis forense de decisiones · Fase 2 · Discusión en clase</div>
+      </div>
+      <div class="audit-perfil" id="auditoria-perfil-box">—</div>
+      <div id="auditoria-preguntas"></div>
+      <div class="codigo-section">
+        <div class="codigo-label">Código del comité inspector</div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Introduzca el código asignado por su comité inspector para registrar la participación y ajustar la evaluación.</div>
+        <div class="codigo-row">
+          <input class="codigo-input" id="codigo-eval-input" type="text" placeholder="CÓDIGO" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false">
+          <button class="btn-codigo" onclick="aplicarCodigo()">Verificar</button>
+        </div>
+        <div class="codigo-result" id="codigo-result"></div>
+      </div>
+      <div class="audit-nav-wrap">
+        <button class="btn-primary" onclick="mostrarPerfil()" style="padding:16px 52px;font-size:12px;">Ver diagnóstico final →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PERFIL FINAL ====== -->
+<div id="screen-perfil" class="screen">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px 20px">
+    <div class="perfil-box">
+      <div class="perfil-header-card">
+        <div class="perfil-classify">Diagnóstico territorial · Clasificación de agente · Sistema SIG-AUDIT 2026</div>
+        <div class="perfil-title" id="perfil-title">—</div>
+        <div class="perfil-type" id="perfil-subtitle">—</div>
+      </div>
+      <div class="perfil-desc-card">
+        <div class="perfil-desc-label">Análisis de perfil de decisiones</div>
+        <div class="perfil-desc" id="perfil-desc">—</div>
+      </div>
+      <div class="perfil-ind-grid" id="perfil-indicadores"></div>
+      <div class="recomendaciones-box" id="perfil-recomendaciones">
+        <div class="recomendaciones-title"><span>◈</span> Recomendaciones para la práctica profesional</div>
+        <div id="recomendaciones-contenido"></div>
+      </div>
+      <div class="cert-box">
+        <div class="cert-title">Registro de habilidades territoriales desbloqueadas</div>
+        <div class="cert-item"><span class="cert-bullet">▸</span><span>Gestión de la Invisibilidad Estadística — aplicación del marco Ruggles/Espeland</span></div>
+        <div class="cert-item"><span class="cert-bullet">▸</span><span>Gestión de la Vida y Necropolítica Institucional — marco Mbembe/Agamben</span></div>
+        <div class="cert-item"><span class="cert-bullet">▸</span><span>Arquitectura de Flujos Territoriales — marco Massey/Castro-Gómez</span></div>
+        <div class="cert-item"><span class="cert-bullet">▸</span><span>Auditoría de la Soberanía — marco Foucault/Mbembe</span></div>
+      </div>
+      <div class="perfil-btn-wrap">
+        <button class="btn-primary" onclick="reiniciar()">Nueva auditoría</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const state = {
+  unitName: 'UNIDAD_2026',
+  nivel: 0,
+  reto: 0,
+  dadoPorNivel: [null, null, null, null],
+  dadoUsadoPorNivel: [false,false,false,false],
+  dadoRetoTargetPorNivel: [0,0,0,0],
+  _dadoCallback: null,
+  indicadores: { cohesion: 50, eficiencia: 50, justicia: 50, control: 50 },
+  decisiones: [],
+  puntosA: 0,
+  puntosB: 0,
+  timerInterval: null,
+  timerSeconds: 40,
+  timerMax: 40,
+  timerActive: false,
+  codigoAplicado: false,
+  bonusCodigo: 0
+};
+
+function getDadoValor() { return state.dadoPorNivel[state.nivel]; }
+function isDadoUsado()   { return state.dadoUsadoPorNivel[state.nivel]; }
+function getRetoTarget() { return state.dadoRetoTargetPorNivel[state.nivel]; }
+
+const DADO_EVENTOS = {
+  1: { name:'AUSTERIDAD OBLIGATORIA', color:'#c87020', bgColor:'rgba(180,90,0,0.12)', borderColor:'rgba(200,110,30,0.5)', restriccion:'Las opciones de mayor costo social quedan bloqueadas por decreto de austeridad fiscal. Además, la pista conceptual se activa automáticamente como único recurso de análisis disponible.', contexto:'El Ministerio de Hacienda ha emitido una circular de restricción presupuestaria máxima. Toda decisión con impacto fiscal elevado debe descartarse antes de evaluar las alternativas. La austeridad no es neutralidad: es una elección política que se presenta como técnica.', tipo:'bloqueo_A', mostrarPista:true },
+  2: { name:'CAPTURA CORPORATIVA', color:'#c84040', bgColor:'rgba(180,40,40,0.12)', borderColor:'rgba(180,60,60,0.45)', restriccion:'Una opción queda bloqueada por contrato de exclusividad firmado previamente con intereses privados. Si elige la opción disponible con mayor rentabilidad, se aplicará penalización automática sobre la justicia territorial.', contexto:'Contratos firmados por administraciones anteriores con consorcios privados restringen jurídicamente algunas alternativas. El Estado ha sido capturado por intereses que operan antes de que tome su asiento en la sala de decisiones.', tipo:'bloqueo_A', mostrarPista:false },
+  3: { name:'ESTADO DE EXCEPCIÓN', color:'#8b1a1a', bgColor:'rgba(140,20,20,0.14)', borderColor:'rgba(180,40,40,0.5)', restriccion:'Decreto ejecutivo de emergencia. Las opciones sociales o redistributivas quedan bloqueadas. Todo aumento en el indicador de Control Estatal se reflejará automáticamente como reducción en Cohesión Social.', contexto:'Un decreto de emergencia ha suspendido las garantías redistributivas. El estado de excepción no es la excepción — es la técnica de gobierno ordinaria que se activa cuando el sistema necesita protegerse a sí mismo.', tipo:'bloqueo_B', mostrarPista:false },
+  4: { name:'CENTRALIZACIÓN FORZADA', color:'#1a3a6b', bgColor:'rgba(26,58,107,0.12)', borderColor:'rgba(40,80,140,0.45)', restriccion:'El poder central obliga a priorizar los nodos financieros y metropolitanos. Las alternativas de distribución periférica o local quedan bloqueadas por decreto de planificación nacional.', contexto:'La Secretaría de Planificación Nacional ha emitido directrices que concentran la inversión en corredores de desarrollo estratégico. La periferia no es una omisión: es una elección que se llama "eficiencia de escala".', tipo:'bloqueo_B', mostrarPista:false },
+  5: { name:'RACIONALIDAD TÉCNICA', color:'#2d5a4a', bgColor:'rgba(40,90,70,0.12)', borderColor:'rgba(50,110,80,0.45)', restriccion:'El algoritmo de optimización institucional elimina las opciones que no maximizan la eficiencia técnica. Solo las alternativas de mayor rendimiento cuantificable están disponibles.', contexto:'El sistema de evaluación institucional solo procesa aquello que puede medirse en términos de retorno de inversión. Lo que no se optimiza no existe para el presupuesto. El algoritmo no discrimina: simplemente no ve lo que no mide.', tipo:'bloqueo_A', mostrarPista:false },
+  6: { name:'CONTENCIÓN SOCIAL', color:'#6b1a5a', bgColor:'rgba(107,26,90,0.12)', borderColor:'rgba(140,40,120,0.45)', restriccion:'Decreto de contención. Las opciones redistributivas quedan bloqueadas. Independientemente de la decisión que tome, el indicador de Cohesión Social experimentará una reducción estructural.', contexto:'La saturación social ha generado un decreto ejecutivo que prioriza el orden sobre la equidad. El Estado teme más a la redistribución que al descontento que la redistribución pretende resolver.', tipo:'bloqueo_B', mostrarPista:false }
+};
+
+const CODIGOS_INTERNOS = {
+  'DELTA':  { delta: +10 }, 'SOMBRA': { delta: +5 }, 'DATOS': { delta: +15 },
+  'ELEGIR': { delta: -10 }, 'FLUJO':  { delta: +8 }, 'NODO':  { delta: +12 },
+  'UMBRAL': { delta: -5 },  'RED':    { delta: +3 }
+};
+
+const NIVELES = [
+  {
+    id:1, badge:'NIVEL 01', title:'INVISIBILIDAD', subtitle:'ESTADÍSTICA',
+    narrative:'El Sistema Nacional de Información Territorial (SNIT) detecta anomalías en los datos de población. Como Auditor designado, debe tomar decisiones sobre cómo el Estado registra, clasifica y hace visible a su propia población. Cada elección define quién existe para el sistema.',
+    habilidad:'GESTIÓN DE LA INVISIBILIDAD',
+    quote:'"Ha completado el primer módulo. Sus decisiones revelan cómo el Estado construye su población antes de gobernarla. Los datos no describen la realidad: la producen." — Sistema SNIT',
+    retos:[
+      { id:'1.1', titulo:'RETO 1.1 — EL CENSO INVISIBLE', pregunta:'El INEC detecta que 87,000 personas en asentamientos informales periurbanos no tienen dirección registrable. El sistema central no puede clasificarlas. Tiene dos opciones para el informe nacional de población.', pista:'<strong>RUGGLES, BERMAN & HIRSCHMAN — DATOS E INVISIBILIDAD:</strong> Ruggles demuestra que el censo ha excluido históricamente a poblaciones que no encajan en sus categorías. Berman & Hirschman: los datos no describen realidades existentes — las producen. Espeland & Stevens: la cuantificación tiene consecuencias performativas. Quienes no son contados no existen para el Estado.', opciones:[{label:'A. EXCLUSIÓN TÉCNICA',texto:'Reclasificar como "población no formalizada" y excluir del conteo oficial. Mantiene la coherencia estadística del sistema.'},{label:'B. CARTOGRAFÍA AMPLIADA',texto:'Crear categoría especial de "asentamiento en proceso de formalización". Hace visible a la población aunque implica rediseñar el formulario.'}], resultados:[{texto:'Ha reproducido la data inertia (Berman & Hirschman): el sistema perpetúa su propia ceguera. Las 87,000 personas no existen para el presupuesto, los servicios ni los derechos. La eficiencia estadística se construye sobre la invisibilidad sistemática.',puntos:[{tipo:'pos',etiqueta:'+20 Coherencia Estadística'},{tipo:'neg',etiqueta:'-25 Existencia Territorial'}],delta:{eficiencia:15,control:10,justicia:-20,cohesion:-18}},{texto:'Ha aplicado la geografía crítica del dato: al crear la categoría, crea la posibilidad de derechos. La reactivity (Espeland & Stevens) actúa: el Estado ahora debe responder a lo que mide. La burocracia reporta complejidad adicional.',puntos:[{tipo:'neg',etiqueta:'-10 Eficiencia Burocrática'},{tipo:'pos',etiqueta:'+22 Justicia de Registro'}],delta:{eficiencia:-8,justicia:18,cohesion:14,control:-5}}] },
+      { id:'1.2', titulo:'RETO 1.2 — EL TRABAJO INVISIBLE', pregunta:'Los datos del PIB no incluyen el trabajo doméstico no remunerado. Una propuesta internacional sugiere incorporarlo al Sistema de Cuentas Nacionales. El Ministerio de Hacienda alerta que esto complicaría los índices de productividad. ¿Qué recomienda?', pista:'<strong>GEOGRAFÍA FEMINISTA Y ECONOMÍA DEL CUIDADO:</strong> Espeland & Stevens: la cuantificación es política — lo que se mide importa, lo que no se mide desaparece. Massey: el espacio doméstico es también un espacio de producción social. La exclusión del trabajo de cuidado del PIB es una decisión ideológica, no técnica.', opciones:[{label:'A. MANTENER SISTEMA ACTUAL',texto:'Conservar el PIB tradicional. El trabajo doméstico existe, pero medirlo altera la comparabilidad internacional.'},{label:'B. INCORPORAR ECONOMÍA DEL CUIDADO',texto:'Crear cuenta satélite de trabajo no remunerado. Hace visible la reproducción social en la contabilidad nacional.'}], resultados:[{texto:'Ha creado una Geografía de la Exclusión contable. Reducir la población a unidades de producción perpetúa la invisibilización de quienes sostienen la sociedad sin salario. Los números gobiernan a quienes gobiernan los números.',puntos:[{tipo:'pos',etiqueta:'+18 Comparabilidad Internacional'},{tipo:'neg',etiqueta:'-22 Reconocimiento Social'}],delta:{eficiencia:14,justicia:-15,cohesion:-18,control:5}},{texto:'Reconoció que el espacio es vida y relación. Al hacer visible el trabajo doméstico, cuestiona la data inertia que excluye lo no monetizado desde el siglo XIX. La contabilidad ahora refleja quién sostiene la sociedad.',puntos:[{tipo:'neg',etiqueta:'-8 Comparabilidad Técnica'},{tipo:'pos',etiqueta:'+20 Reconocimiento Territorial'}],delta:{eficiencia:-8,justicia:16,cohesion:15,control:-4}}] },
+      { id:'1.3', titulo:'RETO 1.3 — LA FRONTERA DIGITAL', pregunta:'Se detecta un flujo migratorio no registrado en la frontera norte. El sistema solicita borrarlos del conteo para evitar "ruido estadístico" en el informe nacional. ¿Qué orden ejecuta?', pista:'<strong>GEOMETRÍA DEL PODER Y EL HOMO SACER:</strong> Massey: el espacio no es neutral. Agamben llama Homo Sacer a seres que están en el territorio pero no existen para la ley. Ruggles muestra que el censo ha borrado personas del conteo históricamente — la limpieza de datos tiene precedente político.', opciones:[{label:'A. LIMPIEZA DE DATOS',texto:'Filtro de Exclusión de Ruido. Reclasificar el flujo como "Anomalías No Sistémicas". Legibilidad Absoluta del Estado-Nación.'},{label:'B. CARTOGRAFÍA DE FLUJOS',texto:'Registrar el flujo para prever demanda de salud y refugio. La frontera como espacio de tránsito, no línea cerrada.'}], resultados:[{texto:'Necropolítica pura (Mbembe). Si no están en el cálculo, no existen para el presupuesto ni para los derechos. Agamben: los convierte en Homo Sacer. Su mapa es impecable, pero es un mapa de exclusión.',puntos:[{tipo:'pos',etiqueta:'+20 Estabilidad Estadística'},{tipo:'neg',etiqueta:'-35 Existencia Jurídica'}],delta:{eficiencia:10,justicia:-24,cohesion:-18,control:14}},{texto:'Geografía Crítica activada. Elden: el territorio es un proceso, no un objeto fijo. Ha convertido el SIG en herramienta de justicia. El Estado ahora debe responder a la realidad del flujo.',puntos:[{tipo:'neg',etiqueta:'-12 Eficiencia del Informe'},{tipo:'pos',etiqueta:'+28 Legitimidad Territorial'}],delta:{eficiencia:-10,justicia:20,cohesion:14,control:-9}}] }
+    ]
+  },
+  {
+    id:2, badge:'NIVEL 02', title:'NECROPOLÍTICA', subtitle:'Y PRIORIZACIÓN',
+    narrative:'En este nivel tiene el poder de decidir quién cuenta para vivir y quién es abandonado al olvido. Solo hay presupuesto para un centro de salud para 950,000 habitantes. El gobierno prioriza la inversión, pero las vidas dependen de su decisión.',
+    habilidad:'GESTIÓN DE LA VIDA',
+    quote:'"Ha concluido la auditoría de salud. Sus decisiones demuestran que la distribución de recursos no es un acto técnico, sino un ejercicio de poder sobre la vida. La priorización es la cara invisible de la necropolítica institucional."',
+    retos:[
+      { id:'2.1', titulo:'RETO 2.1 — EL DILEMA DE LA UBICACIÓN', pregunta:'Según el SIG, el Sitio A tiene mayor densidad de población vulnerable y alta demanda. El Sitio B es más barato pero está a 50 km de las personas más necesitadas. ¿Dónde ubica el hospital?', pista:'<strong>NECROPOLÍTICA Y ZONAS DE SACRIFICIO (MBEMBE / ELDEN):</strong> Mbembe: la soberanía es el poder de decidir quién importa y quién puede ser dejado morir. Elden: la ubicación del hospital es una decisión territorial — no técnica. Las zonas de sacrificio son territorios donde la necropolítica opera silenciosamente a través de presupuestos y mapas.', opciones:[{label:'A. SITIO A — PRIORIDAD POBLACIONAL',texto:'Concentra la mayor densidad de población vulnerable. Mayor costo, máximo impacto social.'},{label:'B. SITIO B — PRIORIDAD ECONÓMICA',texto:'Terrenos del Estado, gratis. A 50 km de los más necesitados. Ahorro total pero distancia crítica.'}], resultados:[{texto:'Ha priorizado la vida de la mayoría, pero el Estado reporta endeudamiento adicional por el costo del terreno. ¿Es sostenible el cuidado sin solvencia económica? ¿O la solvencia sin cuidado no es sostenibilidad?',puntos:[{tipo:'pos',etiqueta:'+22 Justicia Territorial'},{tipo:'neg',etiqueta:'-14 Presupuesto'}],delta:{justicia:20,cohesion:10,eficiencia:-14,control:-4}},{texto:'Ha creado una zona de sacrificio (Mbembe). El SIG proyecta aumento en mortalidad evitable en el Sitio A. Las finanzas están a salvo, pero la legitimidad colapsa cuando los datos de mortalidad se hacen públicos.',puntos:[{tipo:'pos',etiqueta:'+18 Eficiencia Fiscal'},{tipo:'neg',etiqueta:'-22 Legitimidad Social'}],delta:{eficiencia:18,control:8,justicia:-20,cohesion:-15}}] },
+      { id:'2.2', titulo:'RETO 2.2 — LA FALACIA DE LA EFICIENCIA', pregunta:"El algoritmo de IA sugiere cerrar tres centros de atención primaria rurales para financiar una UCI robótica en el hospital central. ¿Acepta la recomendación del algoritmo?", pista:"<strong>ARMAS DE DESTRUCCIÓN MATEMÁTICA (O'NEIL / BERMAN & HIRSCHMAN):</strong> Los algoritmos que optimizan eficiencia sin considerar el impacto humano son Weapons of Math Destruction — opacos, escalables y dañinos. La data inertia hace que las zonas rurales parezcan menos urgentes porque hay menos detección, no menos enfermedad.", opciones:[{label:'A. ACEPTAR CIERRE',texto:'Concentrar recursos mejora la tecnología del hospital central. Eficiencia técnica máxima según el modelo.'},{label:'B. MANTENER RED',texto:'Conservar los centros rurales aunque el gran hospital sea menos moderno. Reproducción Social territorial.'}], resultados:[{texto:'El hospital es un referente tecnológico, pero hay zonas de silencio donde la salud ya no llega. Mortalidad evitable aumenta en los tres municipios afectados. El sistema registra: ABANDONO TERRITORIAL.',puntos:[{tipo:'pos',etiqueta:'+22 Eficiencia Presupuestaria'},{tipo:'neg',etiqueta:'-26 Vida Humana'}],delta:{eficiencia:20,control:5,justicia:-20,cohesion:-20}},{texto:'Ha protegido la Reproducción Social. El Estado sigue presente en el territorio. El sistema registra: GUARDIÁN DE LA VIDA. El algoritmo era más eficiente. Eligió ser más humano.',puntos:[{tipo:'pos',etiqueta:'+20 Legitimidad Territorial'},{tipo:'neg',etiqueta:'-14 Innovación Técnica'}],delta:{justicia:20,cohesion:15,eficiencia:-14,control:-4}}] },
+      { id:'2.3', titulo:'RETO 2.3 — EL FILTRO DE LA PRIORIZACIÓN', pregunta:'Se detecta un brote epidémico. ¿Envía las medicinas al sector con mayor cantidad de cotizantes al seguro o al sector con mayor densidad poblacional (incluye hacinamiento e indigencia)?', pista:'<strong>CUANDO LOS NÚMEROS GOBIERNAN VIDAS (ESPELAND & STEVENS):</strong> La cuantificación produce reactivity: los actores cambian su comportamiento cuando saben que son medidos. El sector cotizante "existe" en el presupuesto; el sector vulnerable "no existe" porque no genera retorno fiscal. Esta es la falacia que la geografía crítica denuncia.', opciones:[{label:'A. SECTOR COTIZANTE',texto:'Asegurar que la fuerza laboral activa no se detenga. Lógica productiva del ROI. El sistema prioriza al que contribuye.'},{label:'B. SECTOR VULNERABLE',texto:'Atender donde el impacto de la enfermedad será más letal. Lógica humana de justicia espacial y epidemiología real.'}], resultados:[{texto:'Su PIB estable, pero la desigualdad estalló. Aplicó selección utilitaria: el Estado protege solo lo que produce. El brote se propagó desde el sector no atendido al resto de la ciudad tres semanas después.',puntos:[{tipo:'pos',etiqueta:'+28 ROI Económico'},{tipo:'neg',etiqueta:'-38 Cohesión Territorial'}],delta:{eficiencia:24,control:14,justicia:-30,cohesion:-34}},{texto:'Ha frenado el brote en su origen más letal. Reconoció que la salud es infraestructura territorial, no inversión individual. El sector empresarial reporta bajas laborales transitorias. La mortalidad fue menor.',puntos:[{tipo:'pos',etiqueta:'+38 Impacto Social'},{tipo:'neg',etiqueta:'-18 Eficiencia Presupuestaria'}],delta:{justicia:30,cohesion:25,eficiencia:-18,control:-8}}] }
+    ]
+  },
+  {
+    id:3, badge:'NIVEL 03', title:'GEOMETRÍA', subtitle:'DEL PODER',
+    narrative:'En 2026, la soberanía de una nación no se mide solo en tierra, sino en milisegundos. Como Auditor, debe trazar la Red de Fibra Óptica Nacional. En la Geometría del Poder, la velocidad de unos suele construirse sobre la desconexión de otros.',
+    habilidad:'ARQUITECTO DE FLUJOS',
+    quote:'"El espacio no es una superficie estática, sino una simultaneidad de historias hasta ahora." — Doreen Massey. Ha demostrado que la Geometría del Poder puede ser hackeada desde adentro.',
+    retos:[
+      { id:'3.1', titulo:'RETO 3.1 — EL DILEMA DEL TIEMPO DE CONEXIÓN', pregunta:'La IA propone una ruta "Hiper-Eficiente" que une los centros financieros. Maximiza el PIB pero ignora las zonas rurales y sus escuelas. ¿Qué prioridad establece para la red de fibra óptica?', pista:'<strong>DISPOSITIVO DE MOVILIDAD Y ONTOLOGÍA DEL MOVIMIENTO:</strong> Castro-Gómez: el capitalismo requiere subjetividades cinéticas. Virilio: quien controla la velocidad controla el futuro. Massey: no todos habitamos el mismo tiempo digital. La conectividad es una nueva geografía de la exclusión.', opciones:[{label:'A. CORREDOR DE ALTA FRECUENCIA',texto:'Conectar exclusivamente nodos financieros y zonas de exportación. "La economía digital no espera." Maximización del ROI.'},{label:'B. RED TERRITORIAL HÍBRIDA',texto:'Desviar la fibra hacia escuelas rurales y centros comunitarios, sacrificando velocidad máxima en la capital.'}], resultados:[{texto:'ACELERACIÓN EXCLUYENTE. Ha construido un dispositivo de movilidad excluyente (Castro-Gómez). Las provincias son puntos ciegos. Los jóvenes rurales migran porque no hay futuro digital en su territorio.',puntos:[{tipo:'pos',etiqueta:'+38 Competitividad Transnacional'},{tipo:'neg',etiqueta:'-44 Justicia Espacial'}],delta:{eficiencia:30,control:10,justicia:-35,cohesion:-25}},{texto:'GEOMETRÍA SOLIDARIA. Ha hackeado el dispositivo de movilidad (Castro-Gómez). El espacio ahora es una red de encuentro. La capital acepta menor velocidad; las escuelas rurales ganan futuro.',puntos:[{tipo:'pos',etiqueta:'+46 Ciudadanía Digital'},{tipo:'neg',etiqueta:'-28 Rendimiento del Capital'}],delta:{justicia:30,cohesion:25,eficiencia:-20,control:-9}}] },
+      { id:'3.2', titulo:'RETO 3.2 — LA RED DE CUIDADOS', pregunta:'Los datos muestran que los centros de cuido, escuelas y comedores comunitarios no tienen ancho de banda. La IA advierte que conectarlos es "económicamente inviable". ¿Cómo procede?', pista:'<strong>BIOPODER URBANO Y REPRODUCCIÓN SOCIAL (CASTRO-GÓMEZ / FOUCAULT):</strong> Castro-Gómez analiza cómo las ciudades se volvieron campos de experimentación del biopoder. Hoy la conectividad digital cumple esa función. Conectar escuelas no es solo técnica: es decidir qué ciudad producir y quiénes merecen ser ciudadanos digitales.', opciones:[{label:'A. SEGUIR EL ALGORITMO',texto:'Priorizar zonas de alto consumo y empresas tecnológicas. Retorno de Inversión máximo. El algoritmo tiene razón técnica.'},{label:'B. FORZAR CONEXIÓN SOCIAL',texto:'Instalar nodos en centros de cuido aunque baje la velocidad promedio del país. La vida precede al mercado.'}], resultados:[{texto:'GEOMETRÍA DEL ABANDONO. Ha replicado el biopoder urbano invertido: la infraestructura solo sirve al capital. Logro del sistema: "Arquitecto de la Desigualdad".',puntos:[{tipo:'pos',etiqueta:'+38 Flujo de Capital'},{tipo:'neg',etiqueta:'-46 Sostenibilidad de la Vida'}],delta:{eficiencia:24,control:5,justicia:-30,cohesion:-30}},{texto:'HACKEO A LA EXCLUSIÓN. Al conectar los cuidados, reconoció que la vida precede al mercado. Foucault-Castro-Gómez: el milieu como infraestructura de vida. Logro del sistema: "Tejedor de Territorios".',puntos:[{tipo:'pos',etiqueta:'+46 Reproducción Social'},{tipo:'neg',etiqueta:'-18 Rendimiento Técnico'}],delta:{justicia:25,cohesion:30,eficiencia:-18,control:-9}}] },
+      { id:'3.3', titulo:'RETO 3.3 — FLUJOS MIGRATORIOS Y VIGILANCIA', pregunta:'El Ministerio de Seguridad propone usar la nueva red de fibra para instalar cámaras de reconocimiento facial en rutas migratorias. Lo llaman "Gestión de Seguridad Inteligente". ¿Autoriza?', pista:'<strong>VIGILANCIA, FLUJO Y MOVILIDADES PATOLÓGICAS:</strong> Castro-Gómez: el capitalismo produce movilidades patológicas. Mbembe: la biometría es necropolítica algorítmica. Massey: la geometría del poder decide quién puede moverse sin ser catalogado, clasificado o detenido por el dato.', opciones:[{label:'A. AUTORIZAR VIGILANCIA',texto:'Usar la red para control fronterizo y vigilancia predictiva. "La prevención del crimen justifica las herramientas disponibles."'},{label:'B. DENEGAR BIOMETRÍA',texto:'Prohibir el uso de la infraestructura para vigilancia. Priorizar el derecho al anonimato y al movimiento.'}], resultados:[{texto:'Ha convertido la red de comunicación en red de captura. Necropolítica algorítmica: el reconocimiento facial decide quién puede circular libremente. El muro ahora es invisible, escalable y automatizado.',puntos:[{tipo:'pos',etiqueta:'+38 Control de Flujos'},{tipo:'neg',etiqueta:'-48 Libertades Civiles'}],delta:{control:35,eficiencia:5,justicia:-35,cohesion:-25}},{texto:'Ha prohibido el muro invisible (Mbembe). La red servirá para conectar, no para perseguir. Ha limitado el poder punitivo sobre el territorio.',puntos:[{tipo:'pos',etiqueta:'+46 Ética de los Datos'},{tipo:'neg',etiqueta:'-28 Control Institucional'}],delta:{justicia:30,cohesion:20,control:-25,eficiencia:-9}}] }
+    ]
+  },
+  {
+    id:4, badge:'NIVEL 04', title:'BIOPOLÍTICA', subtitle:'Y SOBERANÍA',
+    narrative:'PROTOCOLO FINAL. Ha llegado al nivel más profundo de la auditoría. Aquí no se gestiona el territorio ni la conectividad: se gestiona la vida misma. Las decisiones que parecen administrativas determinan quién vive, quién muere lentamente y quién es invisible para el Estado.',
+    habilidad:'AUDITOR DE LA SOBERANÍA',
+    quote:'"El biopoder no solo hace vivir y deja morir: administra quién vive bien, quién vive apenas y quién muere lentamente sin que nadie lo llame muerte." — Inspirado en Mbembe, 2011',
+    retos:[
+      { id:'4.1', titulo:'RETO 4.1 — EL ESTADO DE EXCEPCIÓN COTIDIANO', pregunta:'Es marzo de 2020. Costa Rica declara emergencia nacional por COVID-19. El sistema le pide definir quiénes pueden desplazarse libremente. Los trabajadores informales no pueden trabajar desde casa. ¿Cómo configura el protocolo?', pista:'<strong>ESTADO DE EXCEPCIÓN COMO GOBIERNO COTIDIANO (AGAMBEN / MBEMBE):</strong> Agamben: el estado de excepción ya no es la excepción — se ha vuelto la técnica de gobierno ordinaria. El COVID en Costa Rica es paradigmático: las restricciones formalmente universales diferenciaron a quienes teletrabajan de quienes dependían del movimiento para sobrevivir.', opciones:[{label:'A. PROTOCOLO UNIVERSAL',texto:'Restricción total de movilidad para toda la población. "La emergencia no distingue clases." Igual para todos.'},{label:'B. PROTOCOLO DIFERENCIADO',texto:'Diseñar excepciones para trabajadores informales con compensación económica. Reconocer que la igualdad en la restricción produce desigualdad real.'}], resultados:[{texto:'NECROPOLÍTICA SANITARIA. Su protocolo neutral produce zona de muerte suave: no hay balas, pero sí hambre, deuda y desalojo. La pandemia reveló la necropolítica que ya operaba silenciosamente en tiempos normales.',puntos:[{tipo:'pos',etiqueta:'+24 Control Epidemiológico'},{tipo:'neg',etiqueta:'-32 Justicia Social'},{tipo:'neg',etiqueta:'-20 Cohesión'}],delta:{control:24,eficiencia:10,justicia:-30,cohesion:-24}},{texto:'BIOPODER REDISTRIBUTIVO. Reconoció que gobernar la vida exige reconocer la desigualdad. La complejidad es la realidad, no un error administrativo. El Estado demostró que puede diferenciar para igualar.',puntos:[{tipo:'pos',etiqueta:'+28 Justicia Espacial'},{tipo:'pos',etiqueta:'+20 Legitimidad'},{tipo:'neg',etiqueta:'-14 Eficiencia Admin.'}],delta:{justicia:30,cohesion:20,eficiencia:-14,control:-9}}] },
+      { id:'4.2', titulo:'RETO 4.2 — LOS MUERTOS EN VIDA', pregunta:'El SIG identifica 12,000 personas en condición de muerte lenta: trabajadores agrícolas migrantes en Guanacaste sin acceso a CCSS, sin contrato formal, sin dirección registrada. El informe los clasifica como "población flotante no prioritaria". ¿Qué recomienda?', pista:'<strong>MUNDOS DE MUERTE Y VIDA PRECARIA (MBEMBE / AGAMBEN):</strong> Mbembe describe los mundos de muerte: espacios donde poblaciones son sometidas a muerte lenta — no asesinadas directamente, sino expuestas sistemáticamente a la enfermedad, el hambre y la invisibilidad jurídica. Agamben: Homo Sacer — vidas sacrificables sin que constituya crimen.', opciones:[{label:'A. MANTENER CLASIFICACIÓN',texto:'Conservar la categoría "no prioritaria". Los recursos son limitados; el sistema solo responde a población registrada.'},{label:'B. CARTOGRAFÍA DE LA VIDA INVISIBLE',texto:'Mapear y registrar la población para hacerla visible. Crear una categoría de "emergencia territorial" que trasciende la formalidad migratoria.'}], resultados:[{texto:'ADMINISTRACIÓN DE LA MUERTE LENTA. Al conservar la clasificación, institucionaliza el mundo de muerte: enfermedad sin atención, accidente sin seguro, vejez sin pensión. Homo Sacer en acción.',puntos:[{tipo:'pos',etiqueta:'+18 Eficiencia Presupuestaria'},{tipo:'neg',etiqueta:'-46 Vida Humana'},{tipo:'neg',etiqueta:'-28 Legitimidad'}],delta:{eficiencia:18,control:5,justicia:-40,cohesion:-28}},{texto:'CARTOGRAFÍA COMO ACTO DE JUSTICIA. Transformó el Homo Sacer en sujeto de derecho. Hacer visible lo invisible es resistir la necropolítica desde adentro del sistema.',puntos:[{tipo:'pos',etiqueta:'+38 Justicia Territorial'},{tipo:'pos',etiqueta:'+24 Legitimidad'},{tipo:'neg',etiqueta:'-18 Eficiencia Admin.'}],delta:{justicia:34,cohesion:24,eficiencia:-18,control:-9}}] },
+      { id:'4.3', titulo:'RETO 4.3 — EL DERECHO DE MATAR SIN GUERRA', pregunta:'El Ministerio de Seguridad propone un sistema de vigilancia predictiva basado en IA para identificar personas con alta probabilidad de actividad delictiva en zonas de alta densidad urbana. El algoritmo usa lugar de residencia, historial de detenciones y patrones de movilidad. ¿Autoriza?', pista:'<strong>EL DERECHO DE MATAR SIN GUERRA (MBEMBE / FOUCAULT / CASTRO-GÓMEZ):</strong> Foucault: ¿cómo puede un poder que tiene como objetivo hacer vivir, hacer morir? Mbembe: la soberanía contemporánea ejerce el derecho de matar sin guerra declarada. Los sistemas predictivos son necropolítica algorítmica: el código postal como condena anticipada.', opciones:[{label:'A. AUTORIZAR VIGILANCIA PREDICTIVA',texto:'Desplegar el sistema de IA. "La prevención del crimen justifica las herramientas disponibles." Seguridad basada en datos.'},{label:'B. RECHAZAR Y AUDITAR EL ALGORITMO',texto:'Denegar el despliegue. Exigir auditoría pública. Proponer inversión en infraestructura social en zonas identificadas como de riesgo.'}], resultados:[{texto:'NECROPOLÍTICA ALGORÍTMICA. El 89% de los perfiles de riesgo provienen de dos códigos postales de bajos ingresos. El código postal como sentencia. El algoritmo reproduce la geografía de la exclusión como geografía del peligro.',puntos:[{tipo:'pos',etiqueta:'+28 Control Territorial'},{tipo:'neg',etiqueta:'-48 Libertades Civiles'},{tipo:'neg',etiqueta:'-38 Justicia'}],delta:{control:30,eficiencia:5,justicia:-40,cohesion:-34}},{texto:'AUDITORÍA DEL PODER. Rechazó el instrumento de muerte. Al proponer inversión social, reconoció que la zona de riesgo es en realidad una zona de abandono histórico. Auditó el algoritmo antes de que el algoritmo auditara a las personas.',puntos:[{tipo:'pos',etiqueta:'+48 Justicia Territorial'},{tipo:'pos',etiqueta:'+28 Ética de los Datos'},{tipo:'neg',etiqueta:'-18 Control Institucional'}],delta:{justicia:40,cohesion:28,control:-24,eficiencia:-4}}] }
+    ]
+  }
+];
+
+// ===== NAVEGACIÓN =====
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ===== DADO =====
+function lanzarDado() { return Math.floor(Math.random() * 6) + 1; }
+function retoAleatorio() { return Math.floor(Math.random() * 3); }
+
+function tirarDadoNivel() {
+  const btn = document.getElementById('btn-tirar-nivel');
+  const numEl = document.getElementById('dado-num-nivel');
+  const previewEl = document.getElementById('dado-preview-nivel');
+  const detailEl = document.getElementById('dado-event-detail');
+  const detailText = document.getElementById('dado-detail-text');
+  const asignEl = document.getElementById('dado-asignacion');
+  const btnIniciar = document.getElementById('btn-iniciar-nivel');
+  const diceIcon = document.getElementById('dado-dice-icon-nivel');
+
+  btn.disabled = true;
+  if (diceIcon) diceIcon.style.animation = 'spin-dice 0.4s linear';
+
+  let rollCount = 0;
+  const rollInterval = setInterval(() => {
+    numEl.textContent = Math.floor(Math.random() * 6) + 1;
+    numEl.classList.add('rolled');
+    rollCount++;
+    if (rollCount >= 10) {
+      clearInterval(rollInterval);
+      if (diceIcon) diceIcon.style.animation = '';
+      const val = lanzarDado();
+      state.dadoPorNivel[state.nivel] = val;
+      state.dadoRetoTargetPorNivel[state.nivel] = retoAleatorio();
+      numEl.textContent = val;
+
+      const ev = DADO_EVENTOS[val];
+      previewEl.innerHTML = `<strong>${ev.name}</strong>${ev.restriccion.substring(0,80)}...`;
+      previewEl.style.color = ev.color;
+
+      detailText.textContent = ev.restriccion;
+      detailEl.classList.add('visible');
+
+      const retoNum = state.dadoRetoTargetPorNivel[state.nivel] + 1;
+      asignEl.innerHTML = `⚄ Evento asignado a la <strong>pregunta ${retoNum}</strong> de este nivel. Se mostrará una alerta antes de esa decisión.`;
+      asignEl.classList.add('visible');
+
+      btnIniciar.disabled = false;
+      btnIniciar.style.opacity = '1';
+
+      // Update sidebar
+      const sidebarVal = document.getElementById('dado-val-sidebar');
+      if (sidebarVal) { sidebarVal.textContent = val; sidebarVal.style.color = 'var(--amber)'; }
+    }
+  }, 60);
+}
+
+function iniciarSesion() {
+  const name = document.getElementById('unit-name').value.trim();
+  state.unitName = name || 'UNIDAD_2026';
+  document.getElementById('header-unit').textContent = state.unitName;
+  document.getElementById('tarjeta-unit').textContent = state.unitName;
+  iniciarNivelConIntro(1);
+}
+
+function iniciarNivelConIntro(nIdx) {
+  state.nivel = nIdx - 1;
+  state.reto = 0;
+  const niv = NIVELES[nIdx - 1];
+  document.getElementById('nivel-badge').textContent = niv.badge;
+  document.getElementById('nivel-title').textContent = niv.title;
+  document.getElementById('nivel-subtitle').textContent = niv.subtitle;
+  document.getElementById('nivel-narrative').textContent = niv.narrative;
+  actualizarNavSidebar();
+  goTo('screen-nivel-inicio');
+}
+
+function irADado() {
+  // Show the dado screen for this level
+  const niv = NIVELES[state.nivel];
+  document.getElementById('nivel-dado-badge-text').textContent = niv.badge;
+
+  // Reset dado UI
+  const numEl = document.getElementById('dado-num-nivel');
+  numEl.textContent = '?';
+  numEl.classList.remove('rolled');
+  document.getElementById('dado-preview-nivel').innerHTML = '<strong>Pendiente de lanzamiento</strong>Presione el botón para asignar el evento de este nivel.';
+  document.getElementById('dado-preview-nivel').style.color = '';
+  document.getElementById('dado-event-detail').classList.remove('visible');
+  document.getElementById('dado-asignacion').classList.remove('visible');
+  document.getElementById('btn-tirar-nivel').disabled = false;
+  document.getElementById('btn-iniciar-nivel').disabled = true;
+  document.getElementById('btn-iniciar-nivel').style.opacity = '0.4';
+
+  goTo('screen-nivel-dado');
+}
+
+function iniciarNivel() {
+  const val = getDadoValor();
+  const sidebarVal = document.getElementById('dado-val-sidebar');
+  if (sidebarVal && val) { sidebarVal.textContent = val; sidebarVal.style.color = 'var(--amber)'; }
+  goTo('screen-juego');
+  cargarReto();
+}
+
+function actualizarNavSidebar() {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('nav-n' + i);
+    if (!el) continue;
+    el.classList.remove('active','done');
+    if (i === state.nivel + 1) el.classList.add('active');
+    else if (i < state.nivel + 1) el.classList.add('done');
+  }
+}
+
+// ===== DADO REVEAL (antes de pregunta afectada) =====
+function mostrarPantallaDado(callback) {
+  const val = getDadoValor();
+  const ev = DADO_EVENTOS[val];
+  document.getElementById('dado-num-display').textContent = val;
+  document.getElementById('dado-nivel-num').textContent = state.nivel + 1;
+  document.getElementById('dado-pregunta-num').textContent = getRetoTarget() + 1;
+  document.getElementById('dado-event-name').textContent = ev.name;
+  document.getElementById('dado-effect-text').textContent = ev.restriccion;
+  document.getElementById('dado-context-text').textContent = ev.contexto;
+  const dieBox = document.getElementById('dado-die-box');
+  dieBox.style.color = ev.color;
+  dieBox.style.borderColor = ev.borderColor;
+  dieBox.style.background = ev.bgColor;
+  dieBox.classList.add('dado-rolling');
+  setTimeout(() => dieBox.classList.remove('dado-rolling'), 600);
+  state._dadoCallback = callback;
+  goTo('screen-dado');
+}
+
+function continuarDesdeDado() {
+  if (state._dadoCallback) state._dadoCallback();
+}
+
+function aplicarEfectoDado() {
+  if (isDadoUsado()) return;
+  state.dadoUsadoPorNivel[state.nivel] = true;
+  const val = getDadoValor();
+  const ev = DADO_EVENTOS[val];
+  const btns = document.querySelectorAll('.btn-option');
+
+  const statusEl = document.getElementById('dado-status-game');
+  if (statusEl) { statusEl.textContent = ev.name + ': ACTIVO'; statusEl.style.color = '#a83838'; }
+  const valSidebar = document.getElementById('dado-val-sidebar');
+  if (valSidebar) { valSidebar.style.color = '#a83838'; }
+
+  const banner = document.createElement('div');
+  banner.style.cssText = 'background:rgba(120,20,20,0.07);border:1px solid rgba(160,50,50,0.35);border-left:4px solid #a83838;border-radius:3px;padding:12px 16px;margin-bottom:14px;font-family:var(--font-mono);font-size:11px;color:#7a1a1a;line-height:1.6;';
+  banner.innerHTML = `<strong>⚄ EVENTO ACTIVO: ${ev.name}</strong><br>${ev.restriccion}`;
+  const mainContent = document.getElementById('main-content');
+  if (mainContent) mainContent.insertBefore(banner, mainContent.firstChild);
+
+  if (ev.mostrarPista) {
+    const pistaContent = document.querySelector('.pista-content');
+    if (pistaContent) pistaContent.classList.add('visible');
+  }
+
+  if (ev.tipo === 'bloqueo_A') {
+    if (btns[0]) {
+      btns[0].disabled = true;
+      btns[0].classList.add('blocked');
+      const icon = document.createElement('span');
+      icon.className = 'blocked-icon'; icon.textContent = '🔒';
+      btns[0].appendChild(icon);
+      const msg = document.createElement('div');
+      msg.className = 'blocked-msg visible';
+      msg.textContent = '🔒 Bloqueada por ' + ev.name;
+      btns[0].parentNode.appendChild(msg);
+    }
+    state.indicadores.eficiencia = Math.max(0, Math.min(100, state.indicadores.eficiencia - 5));
+    actualizarIndicadoresUI({}, { eficiencia: -5 });
+  } else if (ev.tipo === 'bloqueo_B') {
+    if (btns[1]) {
+      btns[1].disabled = true;
+      btns[1].classList.add('blocked');
+      const icon = document.createElement('span');
+      icon.className = 'blocked-icon'; icon.textContent = '🔒';
+      btns[1].appendChild(icon);
+      const msg = document.createElement('div');
+      msg.className = 'blocked-msg visible';
+      msg.textContent = '🔒 Bloqueada por ' + ev.name;
+      btns[1].parentNode.appendChild(msg);
+    }
+    if (val === 3 || val === 6) {
+      state.indicadores.cohesion = Math.max(0, Math.min(100, state.indicadores.cohesion - 8));
+      state.indicadores.control = Math.max(0, Math.min(100, state.indicadores.control + 5));
+      actualizarIndicadoresUI({}, { cohesion: -8, control: 5 });
+    }
+  }
+}
+
+// ===== TIMER =====
+function iniciarTimer(seconds) {
+  detenerTimer();
+  state.timerSeconds = seconds;
+  state.timerMax = seconds;
+  state.timerActive = true;
+  actualizarTimerUI();
+  state.timerInterval = setInterval(() => {
+    if (!state.timerActive) return;
+    state.timerSeconds--;
+    actualizarTimerUI();
+    if (state.timerSeconds <= 0) {
+      detenerTimer();
+      timeoutDecision();
+    }
+  }, 1000);
+}
+
+function detenerTimer() {
+  clearInterval(state.timerInterval);
+  state.timerActive = false;
+}
+
+function actualizarTimerUI() {
+  const s = state.timerSeconds;
+  const pct = Math.max(0, (s / state.timerMax) * 100);
+  const display = document.getElementById('timer-display');
+  const bar = document.getElementById('timer-bar');
+  const alert = document.getElementById('timer-alert');
+  if (!display) return;
+  display.textContent = s;
+  bar.style.width = pct + '%';
+  if (s > state.timerMax * 0.55) {
+    display.style.color = 'var(--green)'; bar.style.background = 'var(--green-mid)';
+    display.classList.remove('blink-anim');
+    if (alert) { alert.textContent = ''; alert.classList.remove('blink-anim'); }
+  } else if (s > 10) {
+    display.style.color = 'var(--amber)'; bar.style.background = 'var(--amber-mid)';
+    display.classList.remove('blink-anim');
+    if (alert) { alert.textContent = 'Tiempo reduciéndose'; alert.style.color = 'var(--amber)'; alert.classList.remove('blink-anim'); }
+  } else {
+    display.style.color = 'var(--red)'; bar.style.background = 'var(--red-mid)';
+    display.classList.add('blink-anim');
+    if (alert) { alert.textContent = '⚠ ÚLTIMOS ' + s + ' SEG'; alert.style.color = 'var(--red)'; alert.classList.add('blink-anim'); }
+  }
+}
+
+function timeoutDecision() {
+  const overlay = document.getElementById('timeout-overlay');
+  overlay.classList.add('visible');
+  setTimeout(() => {
+    overlay.classList.remove('visible');
+    const btns = document.querySelectorAll('.btn-option:not(:disabled)');
+    if (btns.length > 0) {
+      const idx = parseInt(btns[0].getAttribute('data-idx') || '0');
+      seleccionarOpcion(idx, true);
+    }
+  }, 2800);
+}
+
+// ===== LOAD QUESTION =====
+function cargarReto() {
+  const niv = NIVELES[state.nivel];
+  const reto = niv.retos[state.reto];
+  const val = getDadoValor();
+  const esRetoDelDado = (!isDadoUsado() && state.reto === getRetoTarget());
+
+  document.getElementById('header-nivel').textContent = 'NIV.' + (state.nivel + 1);
+  document.getElementById('header-reto').textContent = 'RETO ' + (state.reto + 1) + '/3';
+  actualizarProgressDots();
+  actualizarNavSidebar();
+  actualizarPuntajeSidebar();
+
+  const statusEl = document.getElementById('dado-status-game');
+  if (statusEl && !isDadoUsado()) statusEl.textContent = 'Pendiente en preg. ' + (getRetoTarget()+1);
+
+  const pistaVisible = (val === 1 && esRetoDelDado);
+
+  let html = `
+    <div class="question-card">
+      <div class="q-level-badge">${niv.badge} · ${reto.id}</div>
+      <div class="q-title">${reto.titulo}</div>
+      <div class="q-text">${reto.pregunta}</div>
+      <div class="pista-content${pistaVisible ? ' visible' : ''}">
+        <div class="pista-label">◈ PISTA CONCEPTUAL — Evento: Austeridad Obligatoria</div>
+        ${reto.pista}
+      </div>
+    </div>
+    <div class="options-grid" id="opciones-grid">
+  `;
+  reto.opciones.forEach((op, i) => {
+    const typeClass = i === 0 ? 'option-type-A' : 'option-type-B';
+    const typeLabel = i === 0 ? 'OPCIÓN A' : 'OPCIÓN B';
+    html += `
+      <div class="option-wrapper">
+        <div class="option-type-label ${typeClass}">${typeLabel}</div>
+        <button class="btn-option" data-idx="${i}" onclick="seleccionarOpcion(${i})">
+          <span class="opt-label">${op.label}</span>
+          <span class="opt-desc">${op.texto}</span>
+        </button>
+      </div>
+    `;
+  });
+  html += `</div><div id="resultado-container"></div>`;
+  document.getElementById('main-content').innerHTML = html;
+
+  if (esRetoDelDado && val) {
+    mostrarPantallaDado(() => {
+      goTo('screen-juego');
+      aplicarEfectoDado();
+      iniciarTimer(40);
+    });
+    return;
+  }
+  iniciarTimer(40);
+}
+
+// ===== SELECT OPTION =====
+function seleccionarOpcion(idx, porTimeout = false) {
+  detenerTimer();
+  const niv = NIVELES[state.nivel];
+  const reto = niv.retos[state.reto];
+  const resultado = reto.resultados[idx];
+  const opcion = reto.opciones[idx];
+
+  if (idx === 0) state.puntosA++; else state.puntosB++;
+  state.decisiones.push({ nivel: state.nivel+1, reto: state.reto+1, opcion: idx===0?'A':'B', texto: opcion.label });
+
+  const d = resultado.delta;
+  let deltaExtra = {};
+  if (getDadoValor() === 2 && isDadoUsado() && idx === 0) deltaExtra = { justicia: -10 };
+
+  state.indicadores.cohesion   = Math.max(0, Math.min(100, state.indicadores.cohesion   + (d.cohesion   || 0) + (deltaExtra.cohesion   || 0)));
+  state.indicadores.eficiencia = Math.max(0, Math.min(100, state.indicadores.eficiencia + (d.eficiencia || 0)));
+  state.indicadores.justicia   = Math.max(0, Math.min(100, state.indicadores.justicia   + (d.justicia   || 0) + (deltaExtra.justicia   || 0)));
+  state.indicadores.control    = Math.max(0, Math.min(100, state.indicadores.control    + (d.control    || 0)));
+  actualizarIndicadoresUI({}, d);
+
+  document.querySelectorAll('.btn-option').forEach(b => b.disabled = true);
+
+  let puntosHtml = resultado.puntos.map(p => `<span class="punto-badge punto-${p.tipo}">${p.etiqueta}</span>`).join('');
+  if (deltaExtra.justicia) puntosHtml += `<span class="punto-badge punto-neg">-10 Justicia (Captura Corporativa)</span>`;
+
+  const resultHtml = `
+    <div class="resultado-box ${porTimeout ? 'timeout-result' : ''}">
+      <div class="resultado-title">${porTimeout ? '⏱ DECISIÓN POR ALGORITMO — ' : ''}Análisis de Impacto Territorial</div>
+      ${porTimeout ? '<div style="font-family:var(--font-mono);font-size:11px;color:var(--red);margin-bottom:8px;border:1px solid var(--red-mid);background:var(--red-bg);padding:6px 10px;border-radius:2px">Tiempo agotado. Decisión no tomada. El algoritmo ejecutó su lógica por defecto.</div>' : ''}
+      <div class="resultado-text">${resultado.texto}</div>
+      <div class="puntos-row">${puntosHtml}</div>
+      <div class="btn-continue-wrap">
+        <button class="btn-continue" onclick="siguienteReto()">Continuar →</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('resultado-container').innerHTML = resultHtml;
+  document.getElementById('resultado-container').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  mostrarAlertaSistema();
+  actualizarPuntajeSidebar();
+}
+
+// ===== SIGUIENTE RETO =====
+function siguienteReto() {
+  state.reto++;
+  if (state.reto >= NIVELES[state.nivel].retos.length) {
+    mostrarTarjetaAcceso();
+  } else {
+    cargarReto();
+    window.scrollTo(0, 0);
+  }
+}
+
+function mostrarTarjetaAcceso() {
+  const niv = NIVELES[state.nivel];
+  document.getElementById('tarjeta-habilidad').textContent = niv.habilidad;
+  document.getElementById('tarjeta-quote').textContent = niv.quote;
+  goTo('screen-tarjeta');
+}
+
+function continuarDesdeTarjeta() {
+  state.nivel++;
+  if (state.nivel >= NIVELES.length) {
+    mostrarAuditoriaCritica();
+  } else {
+    iniciarNivelConIntro(state.nivel + 1);
+  }
+}
+
+// ===== AUDITORÍA CRÍTICA =====
+function mostrarAuditoriaCritica() {
+  const decA = state.decisiones.filter(d => d.opcion === 'A').length;
+  const decB = state.decisiones.filter(d => d.opcion === 'B').length;
+  const total = decA + decB;
+  const perfilPerc = total > 0 ? decA / total : 0.5;
+  let perfilTexto, perfilColor;
+  if (perfilPerc > 0.6)      { perfilTexto = 'eficiencia técnica y control estatal'; perfilColor = 'var(--amber)'; }
+  else if (perfilPerc < 0.4) { perfilTexto = 'justicia territorial y cohesión social'; perfilColor = 'var(--green)'; }
+  else                        { perfilTexto = 'un equilibrio entre eficiencia y justicia territorial'; perfilColor = 'var(--blue)'; }
+
+  let decisionLog = '';
+  state.decisiones.forEach(d => {
+    const colorDec = d.opcion === 'A' ? 'var(--gray)' : 'var(--blue)';
+    decisionLog += `<span style="font-family:var(--font-mono);font-size:10px;color:${colorDec};display:block;padding:3px 0;border-bottom:1px solid var(--border)">N${d.nivel}·R${d.reto}: ${d.opcion} — ${d.texto.substring(0,55)}...</span>`;
+  });
+
+  const dadosUsados = state.dadoPorNivel.map((v, i) => v ? DADO_EVENTOS[v].name : null).filter(Boolean);
+  const dadoStr = dadosUsados.length > 0 ? dadosUsados.join(', ') : '—';
+
+  document.getElementById('auditoria-perfil-box').innerHTML = `
+    <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:10px;text-transform:uppercase">Patrón de decisiones detectado</div>
+    <div style="font-size:13px;color:var(--text);margin-bottom:12px;line-height:1.7">
+      En <strong>${total} decisiones</strong>, priorizó <strong style="color:${perfilColor}">${perfilTexto}</strong>.
+      El sistema registró <strong>${state.puntosA} decisiones tipo A</strong> y <strong>${state.puntosB} tipo B</strong>.
+      <br><span style="font-family:var(--font-mono);font-size:11px;color:var(--red);margin-top:4px;display:inline-block">Eventos estructurales activados: ${dadoStr}</span>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:10px">${decisionLog}</div>
+  `;
+
+  const preguntas = generarPreguntasAuditoria(perfilPerc);
+  let html = '';
+  preguntas.forEach((p, i) => {
+    html += `
+      <div class="audit-q">
+        <div class="audit-q-num">Pregunta para discusión en clase ${i+1} de 2</div>
+        <div class="audit-q-text">${p}</div>
+        <div class="audit-q-nota">◈ Esta pregunta no requiere respuesta escrita. Está diseñada para debatir en grupo a partir del patrón de decisiones del juego.</div>
+      </div>
+    `;
+  });
+  document.getElementById('auditoria-preguntas').innerHTML = html;
+  goTo('screen-auditoria');
+}
+
+function generarPreguntasAuditoria(perfilPerc) {
+  const dadoNombres = state.dadoPorNivel.map((v, i) => v ? `[N${i+1}] ${DADO_EVENTOS[v].name}` : null).filter(Boolean).join(', ');
+  const pregs = [];
+  if (perfilPerc > 0.6) {
+    pregs.push('Priorizó eficiencia económica y control estatal en la mayoría de sus decisiones. ¿En qué momento del juego el territorio dejó de ser una línea en el mapa y se convirtió en una decisión sobre vidas? ¿Reconoce ese mismo momento en alguna política pública real de Costa Rica? ¿Cómo justifica la exclusión territorial que sus decisiones generaron, y hay alguna que cambiaría?');
+    pregs.push(`Los eventos estructurales que activaron los dados (${dadoNombres}) condicionaron algunas de sus decisiones. ¿Cómo cambia su análisis saber que los gestores públicos reales operan bajo restricciones similares todos los días? ¿Es posible la eficiencia técnica sin necropolítica, o la neutralidad técnica siempre encubre una elección política?`);
+  } else if (perfilPerc < 0.4) {
+    pregs.push('Priorizó justicia territorial en la mayoría de decisiones. ¿Cómo respondería ante un gestor público que señala que esas decisiones son "económicamente inviables"? ¿Dónde está el límite entre justicia e inviabilidad fiscal, y ese límite es técnico o político? ¿Qué datos o marcos teóricos usaría para argumentar su posición?');
+    pregs.push(`Los eventos estructurales de los dados (${dadoNombres}) bloquearon algunas de sus opciones. ¿Cómo se relaciona esa restricción con lógicas reales de poder en la planificación territorial costarricense? ¿Qué herramientas tiene la geografía crítica para resistir esas restricciones desde adentro del sistema?`);
+  } else {
+    pregs.push('Sus decisiones mostraron un equilibrio entre eficiencia y justicia. ¿Ese equilibrio es posible en el mundo real, o está reproduciendo la "falacia de la neutralidad técnica" que el juego critica? ¿Cuándo la neutralidad técnica es en sí misma una elección política? Identifique un caso concreto de Costa Rica donde esto sea evidente.');
+    pregs.push(`Los eventos estructurales de los dados (${dadoNombres}) alteraron su margen de decisión. ¿Cómo operan restricciones similares en la planificación territorial real? ¿Qué diferencia hay entre gestionar dentro de las restricciones del sistema y reproducirlas? ¿Dónde empieza la resistencia crítica?`);
+  }
+  return pregs;
+}
+
+// ===== CÓDIGO INSPECTOR =====
+function aplicarCodigo() {
+  if (state.codigoAplicado) return;
+  const input = document.getElementById('codigo-eval-input').value.trim().toUpperCase();
+  const result = document.getElementById('codigo-result');
+  if (CODIGOS_INTERNOS[input]) {
+    const data = CODIGOS_INTERNOS[input];
+    state.bonusCodigo = data.delta;
+    state.indicadores.justicia = Math.max(0, Math.min(100, state.indicadores.justicia + data.delta));
+    state.codigoAplicado = true;
+    result.textContent = '✓ Código verificado. Participación registrada en el sistema de auditoría.';
+    result.style.color = 'var(--green)';
+    result.classList.add('visible');
+    document.getElementById('codigo-eval-input').disabled = true;
+  } else {
+    result.textContent = '✗ Código no reconocido. Verifique con su comité inspector.';
+    result.style.color = 'var(--red)';
+    result.classList.add('visible');
+  }
+}
+
+// ===== PERFIL FINAL =====
+function mostrarPerfil() {
+  const decA = state.decisiones.filter(d => d.opcion === 'A').length;
+  const decB = state.decisiones.filter(d => d.opcion === 'B').length;
+  const total = decA + decB;
+  const pct = total > 0 ? decA / total : 0.5;
+
+  let titulo, subtitulo, desc;
+  if (pct >= 0.65) {
+    titulo = 'EL TECNÓCRATA'; subtitulo = 'DE ELDEN';
+    desc = 'Domina el cálculo político del espacio. Su nación es una máquina de precisión, pero ha dejado a las personas en la sombra. Ha creado un territorio medible, pero inhabitable para la mayoría. Su mapa es eficiente. Su territorio, excluyente. El reto para su práctica profesional: aprender a ver lo que los datos no muestran.';
+  } else if (pct <= 0.35) {
+    titulo = 'EL GEÓGRAFO'; subtitulo = 'SUBVERSIVO';
+    desc = 'Ha aplicado la geometría de Massey para redistribuir el poder. Entiende que la geografía de la población es una herramienta de lucha social. Su mapa brilla por su justicia, no por su estadística. Ha hackeado el sistema desde adentro. El reto: sostener la justicia sin perder el rigor técnico que le da poder.';
+  } else {
+    titulo = 'EL AUDITOR'; subtitulo = 'CRÍTICO';
+    desc = 'Ha navegado la tensión entre eficiencia y justicia territorial. Reconoce que las decisiones técnicas son siempre decisiones políticas. Su perfil demuestra que la geografía crítica no es solo denuncia: es gestión compleja de territorios vivos donde lo humano y lo técnico coexisten en tensión permanente.';
+  }
+
+  document.getElementById('perfil-title').textContent = titulo;
+  document.getElementById('perfil-subtitle').textContent = subtitulo;
+  document.getElementById('perfil-desc').textContent = desc;
+
+  const ind = state.indicadores;
+  const indData = [
+    { label:'Cohesión Social',      val: Math.round(ind.cohesion),   color:'var(--green)',      barColor:'#4a8a4d' },
+    { label:'Eficiencia Económica', val: Math.round(ind.eficiencia), color:'var(--blue)',        barColor:'#1a3460' },
+    { label:'Justicia Territorial', val: Math.round(ind.justicia),   color:'var(--green-mid)',   barColor:'#4a8a4d' },
+    { label:'Control Estatal',      val: Math.round(ind.control),    color:'var(--amber)',       barColor:'#9a7020' }
+  ];
+
+  document.getElementById('perfil-indicadores').innerHTML = indData.map(d => `
+    <div class="perfil-ind-card">
+      <div class="perfil-ind-label">${d.label}</div>
+      <div class="perfil-ind-val" style="color:${d.color}">${d.val}</div>
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">${valorTexto(d.val)}</div>
+      <div class="perfil-ind-bar-bg"><div class="perfil-ind-bar" style="background:${d.barColor};width:${d.val}%"></div></div>
+    </div>
+  `).join('');
+
+  const recs = generarRecomendaciones(pct, ind);
+  document.getElementById('recomendaciones-contenido').innerHTML = recs.map(r => `
+    <div class="recomendacion-item">
+      <span class="rec-icon">${r.icon}</span>
+      <div><strong style="color:var(--text);display:block;margin-bottom:3px">${r.titulo}</strong>${r.texto}</div>
+    </div>
+  `).join('');
+
+  goTo('screen-perfil');
+}
+
+function valorTexto(val) {
+  if (val >= 70) return 'ÓPTIMO';
+  if (val >= 50) return 'MODERADO';
+  if (val >= 30) return 'CRÍTICO';
+  return 'COLAPSO';
+}
+
+function generarRecomendaciones(pct, ind) {
+  const recs = [];
+  if (ind.justicia < 40) recs.push({ icon:'⚠', titulo:'Justicia territorial comprometida', texto:'Sus decisiones generaron exclusión significativa. Para su práctica profesional, considere incorporar el análisis de impacto distributivo antes de cualquier decisión de priorización. El marco de Mbembe y la geografía feminista ofrecen herramientas concretas.' });
+  if (ind.cohesion < 40) recs.push({ icon:'◈', titulo:'Cohesión social en nivel crítico', texto:'La fragmentación territorial generada puede tener efectos acumulativos. Explore metodologías de cartografía participativa y diagnóstico comunitario para reconstruir la legitimidad del Estado en los territorios afectados.' });
+  if (ind.eficiencia > 70 && ind.justicia < 50) recs.push({ icon:'▲', titulo:'Trampa de la eficiencia técnica', texto:"Su perfil muestra alta eficiencia con baja justicia. Esto es la falacia tecnocrática que la geografía crítica denuncia. Aplique el marco de O'Neil para auditar los algoritmos antes de implementarlos." });
+  if (pct <= 0.35) recs.push({ icon:'▸', titulo:'Consolidar el rigor técnico', texto:'Su orientación hacia la justicia es su fortaleza. El siguiente paso es fortalecer la argumentación cuantitativa para sostener decisiones justas ante criterios fiscales. La justicia territorial necesita datos robustos para ser defendida institucionalmente.' });
+  if (pct >= 0.65) recs.push({ icon:'▸', titulo:'Ampliar la mirada hacia lo invisible', texto:'Desarrolle capacidades de análisis de datos cualitativos y cartografía social. Los marcos de Espeland & Stevens y Ruggles son herramientas para ver lo que los sistemas estadísticos convencionales ocultan.' });
+  if (recs.length === 0) recs.push({ icon:'◈', titulo:'Gestión de la tensión', texto:'Su perfil equilibrado demuestra comprensión de la complejidad territorial. Profundice en metodologías de planificación con enfoque de derechos que permitan sostener ese equilibrio bajo presión institucional real.' });
+  recs.push({ icon:'→', titulo:'Para profundizar', texto:"Lecturas recomendadas: Mbembe (Necropolitics), Massey (For Space), Castro-Gómez (La hybris del punto cero), Ruggles (Genealogical Evidence), O'Neil (Weapons of Math Destruction)." });
+  return recs;
+}
+
+// ===== UI HELPERS =====
+function actualizarIndicadoresUI(prev, delta) {
+  const keys = ['cohesion','eficiencia','justicia','control'];
+  keys.forEach(k => {
+    const val = Math.round(state.indicadores[k]);
+    const el = document.getElementById('val-' + k);
+    const bar = document.getElementById('bar-' + k);
+    const deltaEl = document.getElementById('delta-' + k);
+    if (el) el.textContent = val;
+    if (bar) bar.style.width = val + '%';
+    if (deltaEl && delta && delta[k] !== undefined && delta[k] !== 0) {
+      const sign = delta[k] > 0 ? '+' : '';
+      deltaEl.textContent = sign + delta[k];
+      deltaEl.style.color = delta[k] > 0 ? 'var(--green)' : 'var(--red)';
+      setTimeout(() => { if (deltaEl) deltaEl.textContent = ''; }, 4000);
+    }
+  });
+}
+
+function actualizarPuntajeSidebar() {
+  const el = document.getElementById('puntaje-sidebar');
+  if (!el) return;
+  el.innerHTML = `
+    <span>Coh: <span>${Math.round(state.indicadores.cohesion)}</span></span><br>
+    <span>Efi: <span>${Math.round(state.indicadores.eficiencia)}</span></span><br>
+    <span>Jus: <span>${Math.round(state.indicadores.justicia)}</span></span><br>
+    <span>Ctl: <span>${Math.round(state.indicadores.control)}</span></span><br>
+    <span style="color:var(--border2)">——</span><br>
+    <span>Dec. A: <span>${state.puntosA}</span></span><br>
+    <span>Dec. B: <span>${state.puntosB}</span></span>
+  `;
+}
+
+function actualizarProgressDots() {
+  const container = document.getElementById('progress-dots');
+  if (!container) return;
+  let html = '';
+  const currentGlobal = state.nivel * 3 + state.reto;
+  NIVELES.forEach((niv, ni) => {
+    niv.retos.forEach((r, ri) => {
+      const globalIdx = ni * 3 + ri;
+      let cls = '';
+      if (globalIdx < currentGlobal) cls = 'done';
+      else if (globalIdx === currentGlobal) cls = 'active';
+      html += `<div class="pdot ${cls}" title="${niv.badge}·R${ri+1}"></div>`;
+    });
+  });
+  container.innerHTML = html;
+}
+
+function mostrarAlertaSistema() {
+  const { cohesion, eficiencia, justicia, control } = state.indicadores;
+  const el = document.getElementById('sistema-alert');
+  if (!el) return;
+  let msg = '', tipo = '';
+  if (justicia < 25)                  { msg = '⚠ ALERTA CRÍTICA: La desigualdad territorial está en nivel de colapso.'; tipo = 'danger'; }
+  else if (cohesion < 25)             { msg = '⚠ ALERTA: La cohesión social está en nivel crítico. Riesgo de fractura territorial.'; tipo = 'danger'; }
+  else if (eficiencia > 75 && justicia < 35) { msg = '⚠ El sistema es más eficiente pero profundamente más injusto.'; tipo = 'warn'; }
+  else if (control > 75)              { msg = '⚠ El control estatal sobre la población se ha intensificado significativamente.'; tipo = 'warn'; }
+  else if (justicia > 70)             { msg = '✓ Los indicadores de justicia territorial muestran mejoras sistémicas.'; tipo = 'good'; }
+  else if (cohesion > 70)             { msg = '✓ La cohesión social territorial está en niveles óptimos.'; tipo = 'good'; }
+  if (msg) { el.textContent = msg; el.className = 'system-alert visible ' + tipo; }
+  else el.classList.remove('visible');
+}
+
+function reiniciar() {
+  state.nivel = 0; state.reto = 0;
+  state.dadoPorNivel = [null,null,null,null];
+  state.dadoUsadoPorNivel = [false,false,false,false];
+  state.dadoRetoTargetPorNivel = [0,0,0,0];
+  state.indicadores = { cohesion:50, eficiencia:50, justicia:50, control:50 };
+  state.decisiones = []; state.puntosA = 0; state.puntosB = 0;
+  state.codigoAplicado = false; state.bonusCodigo = 0;
+  detenerTimer();
+  document.getElementById('unit-name').value = '';
+  document.getElementById('codigo-eval-input').value = '';
+  document.getElementById('codigo-eval-input').disabled = false;
+  document.getElementById('codigo-result').classList.remove('visible');
+  goTo('screen-portada');
+}
+
+// Init
+actualizarIndicadoresUI({}, {});
+</script>
+</body>
+</html>
